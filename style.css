@@ -198,6 +198,8 @@ button{font:inherit;color:inherit;cursor:pointer}
 .menu__item:nth-child(6) .menu__btn{--occ-c:#881337;--occ-bg:#FFF4EA}
 .menu__item:nth-child(7) .menu__btn{--occ-c:#C2410C;--occ-bg:#FFF7ED}
 .menu__item:nth-child(8) .menu__btn{--occ-c:#0F4C81;--occ-bg:#EEF5FF}
+.menu__item:nth-child(9) .menu__btn{--occ-c:#0F766E;--occ-bg:#ECFDF5}
+.menu__item:nth-child(10) .menu__btn{--occ-c:#B45309;--occ-bg:#FFFBEB}
 .menu__item .menu__btn{border-left:4px solid var(--occ-c,var(--rani));padding-left:12px}
 .menu__item .menu__btn:hover,.menu__item .menu__btn:focus-visible{background:var(--occ-bg,var(--gulabi))}
 .menu__item .menu__name small,.menu__item .menu__go{color:var(--occ-c,var(--rani))}
