@@ -29,6 +29,9 @@
 }
 
 @media (max-width: 1080px){
+  .nav__call{
+    display:none !important;
+  }
   .nav__burger{
     display:inline-flex;
   }
@@ -112,15 +115,87 @@
 }
 
 @media (max-width: 480px){
+  .nav{
+    padding:8px 12px;
+    gap:8px;
+  }
+  .nav__logo img{
+    width:44px;
+    height:44px;
+  }
   .nav__actions{
     gap:8px;
   }
   .nav__actions .btn--sm{
-    padding:8px 11px 6px;
-    font-size:13px;
+    padding:8px 10px 6px;
+    font-size:12.5px;
   }
   .nav__burger{
-    padding:7px 10px 5px;
-    font-size:13px;
+    padding:7px 9px 5px;
+    font-size:12.5px;
+  }
+}
+
+/* Universal All-Device Mobile Overflow & Touch Protection */
+html,body{
+  max-width:100%;
+  overflow-x:clip !important;
+}
+main,section,footer,header.nav{
+  max-width:100%;
+}
+main,section,footer{
+  overflow-x:clip;
+}
+.form-grid>*,.bp-row2>*,.fp-row2>*,.cp-row2>*,.kp-row2>*,.sp-row2>*,.form-row2>*,.foot__grid>*,.brief__grid>*,input,select,textarea{
+  min-width:0;
+}
+.vp-est__ctrl,.calc-bar__ctrl,.vn-est__ctrl{
+  min-width:0;
+  width:100%;
+  max-width:100%;
+}
+.vp-est__ctrl input,.calc-bar__ctrl input,.vn-est__ctrl input{
+  flex:1 1 0%;
+  width:0 !important;
+  min-width:0;
+}
+.brief__formcol{
+  overflow-x:clip;
+}
+@media (max-width: 760px){
+  .vp-est,.calc-bar,.vn-est{
+    flex-direction:column;
+    align-items:stretch !important;
+    gap:12px !important;
+  }
+}
+.foot__grid>div{
+  overflow-wrap:anywhere;
+}
+.phonebox input{
+  min-width:0;
+  width:100%;
+}
+@media (max-width: 640px){
+  .btn{
+    white-space:normal;
+    text-align:center;
+    max-width:100%;
+    line-height:1.25;
+  }
+  .foot__phone{
+    font-size:clamp(32px, 10vw, 48px) !important;
+    word-break:break-word;
+  }
+  .foot__big{
+    font-size:clamp(30px, 9.5vw, 46px) !important;
+  }
+  .hero__actions,.vp-hero__actions,.vn-hero__actions,.kitty-sec__actions,.vp-cta__actions{
+    flex-direction:column;
+    align-items:stretch;
+  }
+  .hero__actions .btn,.vp-hero__actions .btn,.vn-hero__actions .btn,.kitty-sec__actions .btn,.vp-cta__actions .btn{
+    width:100%;
   }
 }

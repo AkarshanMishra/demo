@@ -244,7 +244,7 @@ button{cursor:pointer}
 
 @media (max-width:1080px){
   .nav__links{display:none}
-  .hero__grid,.planner__grid{grid-template-columns:1fr}
+  .hero__grid,.planner__grid,.kv-grid{grid-template-columns:1fr}
   .theme-grid,.pkg-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
   .kitty-card{position:relative;top:0;transform:none;max-width:480px;width:100%;margin:0 auto}
 }
@@ -254,6 +254,8 @@ button{cursor:pointer}
   .nav__call{display:none}
   .nav__logo img{width:50px;height:50px}
   .theme-grid,.pkg-grid,.kv-grid,.kp-row2,.kp-summary-pills,.foot__grid{grid-template-columns:1fr}
+  .planner__form{padding:18px;box-shadow:6px 6px 0 var(--haldi)}
+  .kitty-card__meta{grid-template-columns:1fr;gap:6px}
   .kv-card{grid-template-columns:1fr}
   .kv-card__img{min-height:170px;border-right:0;border-bottom:2px solid var(--kattha)}
   .foot__brand img{width:84px;height:84px}
