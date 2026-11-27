@@ -1,0 +1,377 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Events &amp; Party Planner — Shaadi, Birthday, Kitty &amp; Corporate | PartyBala Kanpur</title>
+<meta name="description" content="Choose your event type in Kanpur — Shaadi, Mehndi/Haldi, Sagai, Birthday, Kitty Party, Anniversary, Godh Bharai or Corporate Night — and customize your complete party plan on PartyBala.">
+<meta name="theme-color" content="#D4145A">
+<link rel="icon" type="image/png" href="../assets/favicon.png">
+<link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hind:wght@400;500;600;700&family=Rozha+One&family=Teko:wght@500;600&family=Yatra+One&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="events.css">
+</head>
+<body>
+
+<a class="skip" href="#event-catalog">Skip to event types</a>
+
+<!-- Reusable SVG clipPath & toran pattern -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <clipPath id="mughal" clipPathUnits="objectBoundingBox">
+      <path d="M0,1 L0,0.3 C0,0.17 0.17,0.12 0.3,0.085 C0.41,0.055 0.47,0.03 0.5,0 C0.53,0.03 0.59,0.055 0.7,0.085 C0.83,0.12 1,0.17 1,0.3 L1,1 Z"/>
+    </clipPath>
+    <pattern id="toranPat" width="72" height="64" patternUnits="userSpaceOnUse">
+      <path d="M0 6 Q18 14 36 6 T72 6" fill="none" stroke="#3B0F1C" stroke-width="1.5"/>
+      <line x1="18" y1="10" x2="18" y2="44" stroke="#3B0F1C" stroke-width="1"/>
+      <circle cx="18" cy="20" r="7" fill="#F6B800"/><circle cx="18" cy="20" r="7" fill="none" stroke="#E2401C" stroke-width="2" stroke-dasharray="2 2.4"/>
+      <circle cx="18" cy="34" r="7" fill="#F28A00"/><circle cx="18" cy="34" r="7" fill="none" stroke="#B5300F" stroke-width="2" stroke-dasharray="2 2.4"/>
+      <circle cx="18" cy="48" r="7" fill="#F6B800"/><circle cx="18" cy="48" r="7" fill="none" stroke="#E2401C" stroke-width="2" stroke-dasharray="2 2.4"/>
+      <path d="M54 7 C46 18 48 30 54 40 C60 30 62 18 54 7 Z" fill="#5B7A1E"/>
+      <path d="M54 9 L54 38" stroke="#3E5512" stroke-width="1"/>
+    </pattern>
+  </defs>
+</svg>
+
+<!-- ============ NAV ============ -->
+<header class="nav" id="nav">
+  <a class="nav__logo" href="../index.html" aria-label="PartyBala home">
+    <img src="../assets/partybala-logo-128.webp" srcset="../assets/partybala-logo-128.webp 1x, ../assets/partybala-logo-256.webp 2x" alt="PartyBala — Your Plans, Our Duty" width="64" height="64">
+  </a>
+  <nav class="nav__links" aria-label="Main navigation">
+    <a href="../index.html">Home</a>
+    <a href="../venue.html">Venues</a>
+    <div class="nav__drop">
+      <a href="index.html" aria-current="page">Events ▾</a>
+      <div class="nav__menu">
+        <a href="index.html">All Events (8)</a>
+        <a href="../shaadi/index.html">Shaadi Studio ↗</a>
+        <a href="../birthday/index.html">Birthday Studio ↗</a>
+        <a href="../kitty/index.html">Kitty Party Studio ↗</a>
+        <a href="../family/index.html">Family & Pooja Studio ↗</a>
+        <a href="../corporate/index.html">Corporate Studio ↗</a>
+      </div>
+    </div>
+    <div class="nav__drop">
+      <a href="../vendors/index.html">Vendors ▾</a>
+      <div class="nav__menu">
+        <a href="../vendors/index.html">All Party Vendors (24)</a>
+        <a href="../vendors/index.html#dj">🎧 DJ, Sound &amp; LED</a>
+        <a href="../vendors/index.html#caterers">🍽️ Caterers &amp; Halwai</a>
+        <a href="../vendors/index.html#pandit">🪔 Pandit Ji &amp; Rituals</a>
+        <a href="../vendors/index.html#decor">🌸 Decor &amp; Florists</a>
+        <a href="../vendors/index.html#photo">📸 Photo &amp; Reels Crew</a>
+        <a href="../vendors/index.html#makeup">💅 Mehendi &amp; Bridal MUA</a>
+        <a href="../vendors/index.html#band">🥁 Band, Dhol &amp; Baraat</a>
+        <a href="../vendors/index.html#entertainment">🎪 Tent, Anchors &amp; Fun</a>
+      </div>
+    </div>
+    <div class="nav__drop">
+      <a href="../register/index.html">Partner Us ▾</a>
+      <div class="nav__menu">
+        <a href="../register/index.html#venue">🏢 Venue Registration ↗</a>
+        <a href="../register/index.html#vendor">🎧 Vendor Registration ↗</a>
+      </div>
+    </div>
+    <a href="../menu.html">Menu</a>
+  </nav>
+  <div class="nav__actions">
+    <a class="nav__call" href="tel:+918933073307">89330 73307</a>
+    <a class="btn btn--haldi btn--sm" href="#event-planner">Plan Karein</a>
+  </div>
+</header>
+
+<main id="top">
+
+<!-- ============ HERO — rani pink ============ -->
+<section class="hero" aria-label="PartyBala Events Showcase">
+  <svg class="toran" aria-hidden="true"><rect width="100%" height="100%" fill="url(#toranPat)"/></svg>
+  <div class="wrap hero__grid">
+    <div class="hero__copy">
+      <p class="hero__kicker">Har Mauke Ka Apna Andaaz · Kanpur</p>
+      <h1 class="hero__title">
+        <span>Mauka Koi Bhi Ho —</span>
+        <em>Event Chuno, Party Banao!</em>
+      </h1>
+      <p class="hero__sub">Kitty ki chai-gupshup ho, bache ka pehla birthday, corporate mixer ya poori shahi shaadi — neeche apna event type select karo aur turant custom checklist, recommended venues aur WhatsApp quote pao.</p>
+      <div class="hero__actions">
+        <a class="btn btn--haldi" href="#event-catalog">Sabhi <span class="js-ev-total">8</span> Events Dekho ↓</a>
+        <a class="btn btn--kattha" href="#event-planner">Seedha Party Plan Karo →</a>
+      </div>
+    </div>
+
+    <div class="hero__visual">
+      <div class="hero__card">
+        <span class="hero__tag">Smart Event Planner</span>
+        <h2>Kaise Kaam Karta Hai?</h2>
+        <ol>
+          <li><b>01</b> Apna Event Type chuno (Shaadi, Birthday, Kitty...)</li>
+          <li><b>02</b> Auto-suggested Services &amp; Kanpur Venues customize karo</li>
+          <li><b>03</b> Mehmaan, Date &amp; Budget daalo — WhatsApp par instant shortlist paao!</li>
+        </ol>
+        <div class="hero__stats">
+          <div><strong class="js-ev-total">8</strong><small>Event Types</small></div>
+          <div><strong>10 – 4,000</strong><small>Mehmaan</small></div>
+          <div><strong>₹0</strong><small>Brokerage</small></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ EVENT CATALOG — gulabi ============ -->
+<section class="catalog scallop" id="event-catalog" aria-label="All event types">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <span class="pill-kicker">Kanpur Celebration Menu</span>
+        <h2 class="title">Kaunsa Jashn Manana Hai?</h2>
+      </div>
+      <p class="sec-lede">Kisi bhi event card par click karo — hum aapke liye uske hisaab se services, venue options aur budget plan ready kar denge.</p>
+    </div>
+
+    <div class="catalog__tools">
+      <label class="searchbox">
+        <span aria-hidden="true">⌕</span>
+        <input id="evSearch" type="search" placeholder="Event dhoondho (e.g. Shaadi, Birthday, Kitty, Corporate, Haldi)..." aria-label="Search event types">
+      </label>
+      <div class="cat-pills" id="evCatPills" role="tablist" aria-label="Filter events by group"></div>
+    </div>
+
+    <p class="catalog__count" id="evCount">Showing 8 event types</p>
+
+    <div class="ev-grid" id="evGrid"></div>
+
+    <div class="ev-empty" id="evEmpty" hidden>
+      <p>Is naam ka event nahi mila! Sabhi events dekhne ke liye reset karein.</p>
+      <button type="button" class="btn btn--rani btn--sm" id="evReset">Sabhi Events Dikhao</button>
+    </div>
+  </div>
+</section>
+
+<!-- ============ KITTY PARTY SPECIAL SECTION (UNDER EVENTS) — haldi ============ -->
+<section class="kitty-sec scallop" id="kitty-party" aria-label="Kitty party section under events">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <span class="pill-kicker pill-kicker--white">Ladies Squad Special · Under Events</span>
+        <h2 class="title">Kitty Party Ka Apna Studio!</h2>
+      </div>
+      <p class="sec-lede">10 saheliyan hon ya 50 — reserved private lounge, unlimited chai-mocktails, housie tambola aur per-member fixed deals ₹499 se shuru.</p>
+    </div>
+
+    <div class="kitty-sec__grid">
+      <article class="kitty-box">
+        <span class="kitty-box__tag">01 · Themes &amp; Games</span>
+        <h3>Theme Chuno, Dress Code Set Karo</h3>
+        <p>Bollywood Retro, Chai-Chaat &amp; Tambola, Rooftop Sundowner, Dholki Mehndi ya 100% Pure-Veg Sattvic Kitty — games aur mic ready.</p>
+        <ul>
+          <li>✦ Housie Tambola &amp; Cordless Mic</li>
+          <li>✦ Balloon / Floral Selfie Backdrop</li>
+        </ul>
+      </article>
+
+      <article class="kitty-box kitty-box--hit">
+        <span class="kitty-box__tag">02 · Per-Member Deals</span>
+        <h3>Fixed Plate Budget: ₹499 – ₹999</h3>
+        <p>Zero hall rental jab 15+ ladies ki booking ho — har member ka hisaab pehle se clear, koi hidden charge nahi.</p>
+        <ul>
+          <li>✦ Chai &amp; Gupshup (₹499 / member)</li>
+          <li>✦ Tadka &amp; Tambola (₹699 / member)</li>
+        </ul>
+      </article>
+
+      <article class="kitty-box">
+        <span class="kitty-box__tag">03 · Private Corners</span>
+        <h3>Kanpur Ke Best Kitty Lounges</h3>
+        <p>Swaroop Nagar, Tilak Nagar, Kakadeo aur Civil Lines mein sound-insulated private corners normal dine-in crowd se alag.</p>
+        <ul>
+          <li>✦ Zayka Courtyard · Ganga Vista Rooftop</li>
+          <li>✦ Saffron Pure-Veg · Darbar Lounge</li>
+        </ul>
+      </article>
+    </div>
+
+    <div class="kitty-sec__actions">
+      <a class="btn btn--kattha" href="../kitty/index.html">Full Kitty Party Studio Kholo ↗</a>
+      <button type="button" class="btn btn--rani" data-select-ev="4">Quick Plan Kitty Below ↓</button>
+    </div>
+  </div>
+</section>
+
+<!-- ============ INTERACTIVE PARTY PLANNER ACCORDING TO EVENT — peacock ============ -->
+<section class="planner scallop" id="event-planner" aria-label="Plan party according to selected event">
+  <div class="wrap">
+    <div class="sec-head sec-head--light">
+      <div>
+        <span class="pill-kicker pill-kicker--haldi">Custom Party Studio</span>
+        <h2 class="title title--light">Apne Event Ke Hisaab Se <em>Plan Banao!</em></h2>
+      </div>
+      <p class="sec-lede sec-lede--light">Event badloge toh checklist, budget range aur recommended Kanpur venues apne-aap update ho jayenge.</p>
+    </div>
+
+    <!-- Quick Event Switcher Pills -->
+    <div class="ev-switcher" id="evSwitcher" role="tablist" aria-label="Quick select event to plan"></div>
+
+    <div class="planner__grid">
+      <!-- Left: Interactive Controls -->
+      <form class="planner__form" id="plannerForm" novalidate>
+        <div class="planner__banner">
+          <div class="planner__banner-img">
+            <img id="plImg" src="https://images.unsplash.com/photo-1587271407850-8d438ca9fdf2?auto=format&fit=crop&w=800&q=80" alt="Selected event">
+          </div>
+          <div>
+            <span class="planner__badge" id="plBadge">Selected Event</span>
+            <h3 id="plName">Shaadi &amp; Baraat</h3>
+            <p id="plQuote"></p>
+          </div>
+        </div>
+
+        <!-- Step A: Services Checklist (Auto-populated for event, user can toggle) -->
+        <div class="pl-block">
+          <div class="pl-block__head">
+            <h4>1. Kya-Kya Arrange Karna Hai?</h4>
+            <button type="button" class="pl-linkbtn" id="plResetSvcs">Event Default Load Karein</button>
+          </div>
+          <p class="pl-hint">Humne is event ke hisaab se best services tick kar di hain — aap apni marzi se add ya remove kar sakte hain.</p>
+          <div class="svc-chips" id="plSvcChips"></div>
+        </div>
+
+        <!-- Step B: Recommended Venues for this Event -->
+        <div class="pl-block">
+          <div class="pl-block__head">
+            <h4>2. Is Event Ke Best Kanpur Venues</h4>
+            <a class="pl-linkbtn" href="../venue.html">Sabhi Venues Dekho ↗</a>
+          </div>
+          <div class="rec-venues" id="plRecVenues"></div>
+        </div>
+
+        <!-- Step C: Mehmaan, Date, Area & Budget -->
+        <div class="pl-block">
+          <h4>3. Mehmaan, Tareekh aur Budget</h4>
+          <div class="guests-box">
+            <div class="guests-box__top">
+              <label for="plGuestsRange">Kitne Mehmaan (Approx.)</label>
+              <strong id="plGuestsOut">250</strong>
+            </div>
+            <input id="plGuestsRange" type="range" min="10" max="4000" step="10" value="250">
+            <div class="guests-box__scale"><span>10</span><span>100</span><span>500</span><span>2000</span><span>4000</span></div>
+          </div>
+
+          <div class="form-row2">
+            <div class="field">
+              <label for="plDate">Event Date</label>
+              <input id="plDate" type="date">
+            </div>
+            <div class="field">
+              <label for="plArea">Kanpur Area / Venue Preference</label>
+              <input id="plArea" type="text" placeholder="e.g. Civil Lines, Swaroop Nagar, Kakadeo">
+            </div>
+          </div>
+          <label class="chk">
+            <input id="plFlex" type="checkbox">
+            <span></span>Date abhi pakki nahi hai (Flexible)
+          </label>
+
+          <div class="field">
+            <span class="field-lbl">Estimated Budget</span>
+            <div class="budget-chips" id="plBudgets" role="radiogroup" aria-label="Budget range"></div>
+          </div>
+        </div>
+
+        <!-- Step D: Contact -->
+        <div class="pl-block">
+          <h4>4. Quote Kahan Bhejein?</h4>
+          <div class="form-row2">
+            <div class="field">
+              <label for="plNameInput">Aapka Naam *</label>
+              <input id="plNameInput" type="text" placeholder="e.g. Rohan Tiwari" required>
+            </div>
+            <div class="field">
+              <label for="plPhone">WhatsApp Number *</label>
+              <div class="phonebox"><span>+91</span><input id="plPhone" type="tel" inputmode="numeric" maxlength="10" placeholder="10-digit mobile" required></div>
+            </div>
+          </div>
+          <div class="field">
+            <label for="plNotes">Koi Special Demand? <small>(Optional)</small></label>
+            <textarea id="plNotes" rows="2" placeholder="Theme color, pure-veg / Jain menu, live chaat, DJ ya dhol..."></textarea>
+          </div>
+          <p class="form-err" id="plErr" hidden>Kripya apna naam, valid 10-digit mobile number aur kam se kam 1 service chunein.</p>
+          <button type="submit" class="btn btn--rani btn--full" id="plSubmitBtn">Apna Event Plan WhatsApp Karein →</button>
+        </div>
+      </form>
+
+      <!-- Right: Live Nimantran & Event Plan Card -->
+      <aside class="preview-card" aria-label="Live party plan preview">
+        <svg class="preview-card__toran" aria-hidden="true"><rect width="100%" height="100%" fill="url(#toranPat)"/></svg>
+        <div class="preview-card__inner">
+          <img class="preview-card__logo" src="../assets/partybala-logo-128.webp" alt="PartyBala logo" width="48" height="48">
+          <p class="preview-card__sub">PartyBala Custom Event Card</p>
+          <p class="preview-card__shubh" lang="hi">शुभ अवसर</p>
+          <h3 class="preview-card__ev" id="pvEvent">Shaadi &amp; Baraat</h3>
+          <div class="preview-card__guests"><b id="pvGuests">250</b><span>mehmaan</span></div>
+
+          <dl class="preview-card__meta">
+            <div><dt>Tareekh</dt><dd id="pvDate">Flexible / TBD</dd></div>
+            <div><dt>Area</dt><dd id="pvArea">Kanpur</dd></div>
+            <div><dt>Budget</dt><dd id="pvBudget">Select below</dd></div>
+          </dl>
+
+          <div class="preview-card__list">
+            <span>Selected Services (<b id="pvSvcCount">0</b>)</span>
+            <p id="pvSvcs">—</p>
+          </div>
+
+          <div class="preview-card__list">
+            <span>Preferred Venue</span>
+            <p id="pvVenue">PartyBala Best Match</p>
+          </div>
+
+          <div class="preview-card__foot">
+            <span id="pvStatus">PB · CUSTOM PLAN</span>
+          </div>
+        </div>
+        <div class="preview-card__done" id="pvDoneBox" hidden>
+          <strong>Plan Ready Hai!</strong>
+          <p>Aapka event plan save ho gaya hai. WhatsApp par seedha bhejne ke liye neeche click karein:</p>
+          <a class="btn btn--haldi btn--sm" id="pvWaDirect" href="#" target="_blank" rel="noopener">WhatsApp Kholein ↗</a>
+        </div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ============ FOOTER — rani ============ -->
+<footer class="foot scallop">
+  <div class="wrap">
+    <div class="foot__brand">
+      <img src="../assets/partybala-logo-256.webp" srcset="../assets/partybala-logo-256.webp 1x, ../assets/partybala-logo-512.webp 2x" alt="PartyBala" width="112" height="112" loading="lazy">
+      <p class="foot__tag">Your Plans, Our Duty</p>
+    </div>
+    <p class="foot__big">Party ka plan? <span>Bas ek call.</span></p>
+    <a class="foot__phone" href="tel:+918933073307">+91 89330 73307</a>
+    <div class="foot__grid">
+      <div><h4>Office</h4><p>R.K. Tower, Plot No. 612, Vinoba Nagar<br>(Near Juhi Depo Chauraha), Kanpur 208014</p></div>
+      <div><h4>Explore</h4><p><a href="../index.html">Home</a> · <a href="../venue.html">Venues</a> · <a href="index.html">Events</a> · <a href="../menu.html">Menu</a><br><a href="https://wa.me/918933073307" target="_blank" rel="noopener">WhatsApp</a> · <a href="tel:+918933023302">+91 89330 23302</a></p></div>
+      <div><h4>Partner</h4><p><a href="../register/index.html#venue">List Venue</a> · <a href="../register/index.html#vendor">List Service</a></p></div>
+    </div>
+    <div class="foot__legal">
+      <span>© 2026 PartyBala NextGen LLP</span>
+      <span><a href="https://partybala.com/privacy-policy" target="_blank" rel="noopener">Privacy</a> · <a href="https://partybala.com/terms-and-conditions" target="_blank" rel="noopener">Terms</a></span>
+    </div>
+  </div>
+</footer>
+
+<div class="dock is-on">
+  <a href="#event-catalog">Events (<span class="js-ev-total">8</span>)</a>
+  <a href="../venue.html">Venues</a>
+  <a href="#event-planner" class="dock__main">Plan Party</a>
+</div>
+
+<script src="events.js"></script>
+</body>
+</html>
