@@ -18,6 +18,24 @@
 
   <a class="skip" href="#restPackages">Skip to PartyBala packages</a>
 
+  <!-- Reusable Toran SVG pattern for Nimantran Live Party Card -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <pattern id="toranPat" width="72" height="64" patternUnits="userSpaceOnUse">
+        <path d="M0 6 Q18 14 36 6 T72 6" fill="none" stroke="#3B0F1C" stroke-width="1.5" />
+        <line x1="18" y1="10" x2="18" y2="44" stroke="#3B0F1C" stroke-width="1" />
+        <circle cx="18" cy="20" r="7" fill="#F6B800" />
+        <circle cx="18" cy="20" r="7" fill="none" stroke="#E2401C" stroke-width="2" stroke-dasharray="2 2.4" />
+        <circle cx="18" cy="34" r="7" fill="#F28A00" />
+        <circle cx="18" cy="34" r="7" fill="none" stroke="#B5300F" stroke-width="2" stroke-dasharray="2 2.4" />
+        <circle cx="18" cy="48" r="7" fill="#F6B800" />
+        <circle cx="18" cy="48" r="7" fill="none" stroke="#E2401C" stroke-width="2" stroke-dasharray="2 2.4" />
+        <path d="M54 7 C46 18 48 30 54 40 C60 30 62 18 54 7 Z" fill="#5B7A1E" />
+        <path d="M54 9 L54 38" stroke="#3E5512" stroke-width="1" />
+      </pattern>
+    </defs>
+  </svg>
+
   <!-- ============ NAV ============ -->
   <header class="nav" id="nav">
     <a class="nav__logo" href="../index.html" aria-label="PartyBala home">
@@ -92,9 +110,8 @@
             <span id="rDietPill">Veg &amp; Non-Veg Kitchen</span>
           </div>
           <div class="rest-hero__actions">
-            <a class="btn btn--haldi" href="#restPackages">PartyBala Packages (3) ↓</a>
-            <a class="btn btn--line" href="#restMenu">Full Restaurant Menu ↓</a>
-            <a class="btn btn--line" href="qr.html">Open Table QR Menu ↗</a>
+            <a class="btn btn--haldi" href="#restPackages">PartyBala Packages ↓</a>
+            <a class="btn btn--teal" href="#book-party">Party Plan Karo ↓</a>
           </div>
         </div>
 
@@ -102,15 +119,17 @@
           <div class="rest-hero__photo">
             <img id="rHeroImg" src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1200&q=80" alt="Zayka Courtyard Restaurant & Café">
             <span class="rest-hero__rating" id="rRating">★ 4.8 · 420+ Diners</span>
+            <span class="rest-hero__photobadge" id="rPhotoBadge">₹0 Hall Rent · PartyBala Verified</span>
           </div>
           <div class="rest-hero__cardbody">
             <div>
-              <h3>Table QR Digital Menu</h3>
-              <p>Restaurant table par scan karein — live ₹ prices, Veg filter &amp; instant table order shortlist.</p>
-              <a class="btn btn--rani btn--sm" href="qr.html">Preview Table QR View →</a>
+              <span class="rest-hero__mini">Instant Table QR &amp; Party Deals</span>
+              <h3>Phone Se Menu Kholo!</h3>
+              <p>Live ₹ rates, Veg filter, aur PartyBala ke Standard · Silver · Gold offers ek scan mein.</p>
+              <a class="btn btn--rani btn--sm" href="qr.html" style="border-radius:999px">Live Table Menu Kholo →</a>
             </div>
             <a class="rest-qrthumb" href="qr.html" aria-label="Open Table QR Menu">
-              <img id="rHeroQr" src="" alt="QR code for Zayka Courtyard Table Menu">
+              <img id="rHeroQr" src="" alt="QR code for Table Menu">
               <span>Scan / Open</span>
             </a>
           </div>
@@ -121,20 +140,38 @@
     <!-- ============ RESTAURANT BRANDING, GALLERY & SPACES ============ -->
     <section class="rest-info scallop" aria-label="Restaurant branding, ambiance and seating">
       <div class="wrap rest-info__grid">
-        <div class="rest-gallery">
-          <div class="rest-gallery__img">
-            <img id="rGalImg" src="" alt="">
-            <div class="rest-gallery__cap">
-              <strong id="rGalTitle"></strong>
-              <span id="rGalSub"></span>
+        <div class="rest-info__left">
+          <div class="rest-gallery">
+            <div class="rest-gallery__img">
+              <img id="rGalImg" src="" alt="">
+              <div class="rest-gallery__cap">
+                <strong id="rGalTitle"></strong>
+                <span id="rGalSub"></span>
+              </div>
+            </div>
+            <div class="rest-gallery__tabs" id="rGalTabs" role="tablist" aria-label="Restaurant spaces gallery"></div>
+          </div>
+
+          <div class="rest-vibehook" aria-label="PartyBala party promise">
+            <span class="rest-vibehook__pill">Dil Khol Ke Party Karo!</span>
+            <h3>“Aaj Mood Bana Lo, Baaki Hum Sambhal Lenge!”</h3>
+            <p>Birthday ho, Kitty ya Family Dinner — bas apni date lock karo, garma-garam khana aur dhoom-dhamaka humara!</p>
+            <div class="rest-vibehook__perks">
+              <span>✓ ₹0 Hall Rent</span>
+              <span>✓ Free Balloon Decor</span>
+              <span>✓ ₹0 Cake Cutting</span>
+              <span>✓ Free Site Visit</span>
+            </div>
+            <div style="display:flex;flex-wrap:wrap;gap:10px">
+              <a class="btn btn--haldi btn--sm" href="#book-party" style="border-radius:999px">1-Min Party Plan Karo →</a>
+              <a class="btn btn--teal btn--sm" href="https://wa.me/918933073307?text=Hi%20PartyBala!%20Mujhe%20restaurant%20mein%20party%20plan%20karni%20hai." target="_blank" rel="noopener" style="border-radius:999px">WhatsApp Pe Deal Lo ↗</a>
             </div>
           </div>
-          <div class="rest-gallery__tabs" id="rGalTabs" role="tablist" aria-label="Restaurant spaces gallery"></div>
         </div>
 
         <div class="rest-brandbox">
           <span class="rest-kicker">Restaurant Branding &amp; Spaces</span>
-          <h2 class="rest-h2">Swaroop Nagar Ka Apna Party Adda</h2>
+          <h2 class="rest-h2" id="rSpaceTitle">Swaroop Nagar Ka Apna Party Adda</h2>
           <p id="rAddressLine"></p>
           <div class="rest-spaces" id="rSpaces"></div>
           <ul class="rest-facts" id="rHighlights"></ul>
@@ -168,11 +205,149 @@
       </div>
     </section>
 
+    <!-- ============ DYNAMIC JASHN-ADAPTIVE PARTY BOOKING FORM ============ -->
+    <section class="rest-book scallop" id="book-party" aria-label="Plan your party at this restaurant">
+      <div class="wrap">
+        <span class="rest-kicker" style="background:var(--rani)">1-Minute Party Planner · Har Jashn Ke Hisaab Se</span>
+        <h2 class="rest-h2" id="rBookHeading">Apni Party Yahin Plan Karo!</h2>
+        <p style="margin:0 0 22px;color:var(--kattha-2);max-width:640px">Jashn chuno — form apne aap theme aur services ke hisaab se badal jayega. Details bharo aur seedha WhatsApp par booking lock karo!</p>
+
+        <div class="rest-book__grid">
+          <form class="rest-book__card" id="rPartyForm" novalidate>
+            <div class="rest-book__ribbon" aria-hidden="true"></div>
+            <div class="rest-steps" id="rStepPills" role="tablist" aria-label="Party planning steps">
+              <button type="button" class="rest-step-pill is-on" data-gostep="1">1. Mauka &amp; Theme</button>
+              <button type="button" class="rest-step-pill" data-gostep="2">2. Mehmaan &amp; Setup</button>
+              <button type="button" class="rest-step-pill" data-gostep="3">3. Aapki Details</button>
+            </div>
+            <div class="rest-step-bar" aria-hidden="true"><i id="rStepBarFill"></i></div>
+
+            <!-- STEP 1: JASHN, THEME & PACKAGE -->
+            <div class="rest-step-pane" data-step="1">
+              <div class="rest-step-head">
+                <h3>Kaunsa Jashn Hai? Mood Set Karein!</h3>
+                <p>Jashn chuno — theme aur party setup apne aap set ho jayega!</p>
+              </div>
+              <div class="rest-book__field">
+                <span class="rest-book__label">Jashn Chuno</span>
+                <div class="rest-book__jashnbar" id="rJashnBar" role="radiogroup" aria-label="Select celebration type"></div>
+                <div class="rest-book__mood" id="rJashnMood">Cake, balloons aur dhoom-dhamaka — bas apni vibe chuno!</div>
+              </div>
+              <div class="rest-book__field">
+                <span class="rest-book__label">Party Theme</span>
+                <div class="rest-book__chips" id="rThemeChips" role="radiogroup" aria-label="Select theme"></div>
+              </div>
+              <div class="rest-book__field">
+                <span class="rest-book__label">PartyBala Package</span>
+                <div class="rest-book__chips" id="rPkgChips" role="radiogroup" aria-label="Select package"></div>
+              </div>
+            </div>
+
+            <!-- STEP 2: MEHMAAN, DATE & SERVICES -->
+            <div class="rest-step-pane" data-step="2" hidden>
+              <div class="rest-step-head">
+                <h3>Kitne Log, Kab Aur Kya-Kya Chahiye?</h3>
+                <p>Apne hisaab se mehmaan, date aur extra masti add karo!</p>
+              </div>
+              <div class="rest-book__row2 rest-book__field">
+                <div>
+                  <label class="rest-book__label" for="rBookGuests">Kitne Mehmaan? (<b id="rBookGuestsVal">45</b>)</label>
+                  <input id="rBookGuests" type="range" min="15" max="120" step="5" value="45" style="width:100%;accent-color:var(--rani)">
+                </div>
+                <div>
+                  <label class="rest-book__label" for="rBookDate">Party Date</label>
+                  <input class="rest-book__input" id="rBookDate" type="date">
+                  <label style="display:flex;align-items:center;gap:6px;font-size:12.5px;margin-top:5px;cursor:pointer">
+                    <input id="rBookFlex" type="checkbox"> Date abhi pakki nahi hai
+                  </label>
+                </div>
+              </div>
+              <div class="rest-book__field">
+                <span class="rest-book__label">Extra Services Chahiye? (Multi-select)</span>
+                <div class="rest-book__chips" id="rSvcChips" aria-label="Extra services"></div>
+              </div>
+            </div>
+
+            <!-- STEP 3: NAME, PHONE & NOTES -->
+            <div class="rest-step-pane" data-step="3" hidden>
+              <div class="rest-step-head">
+                <h3>Bas Naam Aur Number Do, Baaki Hum Sambhal Lenge!</h3>
+                <p>Seedha WhatsApp par instant confirmation aur zero tension deal!</p>
+              </div>
+              <div class="rest-book__row2 rest-book__field">
+                <div>
+                  <label class="rest-book__label" for="rBookName">Aapka Naam *</label>
+                  <input class="rest-book__input" id="rBookName" type="text" placeholder="e.g. Ananya Sharma" required>
+                </div>
+                <div>
+                  <label class="rest-book__label" for="rBookPhone">WhatsApp Mobile No *</label>
+                  <div class="rest-book__phone">
+                    <span>+91</span>
+                    <input id="rBookPhone" type="tel" inputmode="numeric" maxlength="10" placeholder="9876543210" required>
+                  </div>
+                </div>
+              </div>
+              <div class="rest-book__field">
+                <label class="rest-book__label" for="rBookNotes">Koi Special Requirement? <small>(optional)</small></label>
+                <textarea class="rest-book__textarea" id="rBookNotes" rows="3" placeholder="e.g. Pure veg counter alag, kids high chairs, surprise cake entry..."></textarea>
+              </div>
+            </div>
+
+            <p class="rest-book__err" id="rBookErr" hidden></p>
+            <div class="rest-book__nav">
+              <button type="button" class="btn btn--line btn--sm" id="rStepPrev" hidden>← Peeche</button>
+              <span style="font-size:12.5px;font-weight:700;color:var(--kattha-2)" id="rStepCounter">Step 1 of 3</span>
+              <button type="button" class="btn btn--haldi" id="rStepNext">Aage Badho →</button>
+              <button type="submit" class="btn btn--rani" id="rStepSubmit" hidden>Party Plan Lock Karo →</button>
+            </div>
+          </form>
+
+          <!-- Nimantran Live Party Card -->
+          <aside class="card" aria-label="Live party invitation card preview" style="position:sticky;top:96px">
+            <svg class="card__toran" aria-hidden="true">
+              <rect width="100%" height="100%" fill="url(#toranPat)" />
+            </svg>
+            <div class="card__inner">
+              <img class="card__logo" src="../assets/partybala-logo-128.webp" alt="PartyBala" width="48" height="48">
+              <p class="card__presents">PartyBala sadar aamantrit karta hai</p>
+              <p class="card__shubh" lang="hi">शुभ अवसर</p>
+              <p class="card__occ" id="rPrevJashn">Birthday Bash</p>
+              <div class="card__guests"><span id="rPrevGuests">45</span><small>mehmaan</small></div>
+              <dl class="card__meta">
+                <div>
+                  <dt>Tithi</dt>
+                  <dd id="rPrevDate">Flexible</dd>
+                </div>
+                <div>
+                  <dt>Sthaan</dt>
+                  <dd id="rPrevRest">Zayka Courtyard</dd>
+                </div>
+                <div>
+                  <dt>Package</dt>
+                  <dd id="rPrevPkg">Silver</dd>
+                </div>
+              </dl>
+              <div class="card__thali">
+                <span class="card__k">Theme &amp; Services</span>
+                <p id="rPrevSvcs">Pastel Balloon Arch</p>
+              </div>
+              <div class="card__foot"><span id="rPrevFoot">PB · DRAFT</span></div>
+              <div id="rBookSuccess" hidden style="margin-top:14px;background:rgba(18,38,70,.92);border:2px solid var(--haldi);border-radius:14px;padding:12px">
+                <strong style="color:var(--haldi);display:block;margin-bottom:4px">Party Plan Ready! 🎉</strong>
+                <span style="font-size:12.5px;display:block;margin-bottom:10px;color:#fff">Neeche click karke seedha WhatsApp par apna party plan bhejein:</span>
+                <a class="btn btn--haldi btn--sm" id="rBookWaLink" href="#" target="_blank" rel="noopener" style="width:100%">WhatsApp Pe Confirm Karo ↗</a>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
     <!-- ============ FULL RESTAURANT MENU ============ -->
     <section class="rest-menu scallop" id="restMenu" aria-label="Full restaurant menu">
       <div class="wrap">
         <span class="rest-kicker">A-La-Carte &amp; Party Shortlist</span>
-        <h2 class="rest-h2">Zayka Courtyard — Full Restaurant Menu</h2>
+        <h2 class="rest-h2" id="rMenuTitle">Zayka Courtyard — Full Restaurant Menu</h2>
         <p style="margin:0;color:var(--kattha-2)">Har dish ka live rate dekho, Veg/Non-Veg filter lagao, aur apni pasand ki dishes shortlist karke WhatsApp par bhejo.</p>
 
         <div class="rest-menu__controls">
@@ -199,9 +374,9 @@
           <div>
             <span class="rest-kicker">Table Par Baithe Ho? Bas Scan Karo!</span>
             <h2 class="rest-h2">Phone Se Menu Kholo, Garma-Garam Order Lagao!</h2>
-            <p style="margin:0 0 16px;max-width:560px">Waiter bhaiya ka intezaar kyun? Bas yeh QR scan karo ya neeche tap karo — <strong>Zayka Courtyard ka live ₹ menu</strong> aur <strong>PartyBala ke Standard, Silver &amp; Gold party offers (₹0 Hall Rent!)</strong> turant aapke phone mein khul jayenge!</p>
+            <p style="margin:0 0 16px;max-width:560px">Waiter bhaiya ka intezaar kyun? Bas yeh QR scan karo ya neeche tap karo — <strong id="rQrMenuNote">Zayka Courtyard ka live ₹ menu</strong> aur <strong>PartyBala ke Standard, Silver &amp; Gold party offers (₹0 Hall Rent!)</strong> turant aapke phone mein khul jayenge!</p>
             <div style="display:flex;flex-wrap:wrap;gap:10px">
-              <a class="btn btn--rani" href="qr.html">Live Table Menu Kholo ↗</a>
+              <a class="btn btn--rani js-qr-link" href="qr.html">Live Table Menu Kholo ↗</a>
               <button type="button" class="btn btn--haldi" id="rDownloadQrBtn">QR Card Save Karo ↓</button>
               <button type="button" class="btn btn--kattha rest-qrscan-btn" id="rScanQrBtn">Camera Se Scan Karo</button>
             </div>
@@ -216,8 +391,8 @@
           <div class="rest-qrcard">
             <div class="rest-qrcard__ribbon" aria-hidden="true"></div>
             <span class="rest-qrcard__hook">Bhookh Lagi Hai? Bas Scan Karo!</span>
-            <strong class="rest-qrcard__rest">Zayka Courtyard Restaurant &amp; Café</strong>
-            <span class="rest-qrcard__addr">7/112 Swaroop Nagar, Kanpur · ★ 4.8</span>
+            <strong class="rest-qrcard__rest" id="rQrRestName">Zayka Courtyard Restaurant &amp; Café</strong>
+            <span class="rest-qrcard__addr" id="rQrRestAddr">7/112 Swaroop Nagar, Kanpur · ★ 4.8</span>
             <div class="rest-qrcard__frame">
               <img class="rest-qrcard__qr" id="rStandQr" crossorigin="anonymous" src="" alt="Colorful Table QR code">
               <img class="rest-qrcard__centerlogo" src="../assets/partybala-logo-128.webp" alt="PartyBala">
@@ -315,13 +490,42 @@
     (function () {
       const D = window.ZAYKA_DATA;
       const INR = n => "₹" + Math.round(n).toLocaleString("en-IN");
-      let guests = 45;
+      let guests = D.defaultGuests || 45;
       let activeCat = "all";
       let activeDiet = "all";
       const cart = new Map();
 
+      // Dynamic Restaurant Branding Hydration
+      document.title = `${D.name} — Profile, PartyBala Packages & Full Menu | PartyBala Kanpur`;
+      document.getElementById("rMono").textContent = D.monogram;
+      document.getElementById("rBrandName").textContent = D.shortName;
+      document.getElementById("rFullName").textContent = D.name;
+      document.getElementById("rTagline").textContent = D.tagline;
+      document.getElementById("rSub").textContent = `${D.subTagline} — ${D.address}.`;
+      document.getElementById("rAreaPill").textContent = D.area;
+      document.getElementById("rHoursPill").textContent = D.hours.replace(" (Open All Days)", "");
+      document.getElementById("rCapPill").textContent = D.capacity;
+      document.getElementById("rDietPill").textContent = D.diet;
+      document.getElementById("rHeroImg").src = D.heroImg;
+      document.getElementById("rHeroImg").alt = D.name;
+      document.getElementById("rRating").textContent = `★ ${D.rating} · ${D.reviewsCount.replace(" Verified Diners", " Diners")}`;
+      document.getElementById("rSpaceTitle").textContent = `${D.area.split(",")[0]} Ka Apna Party Adda`;
+      document.getElementById("rMenuTitle").textContent = `${D.shortName} — Full Restaurant Menu`;
+      document.getElementById("rQrMenuNote").textContent = `${D.shortName} ka live ₹ menu`;
+      document.getElementById("rQrRestName").textContent = D.name;
+      document.getElementById("rQrRestAddr").textContent = `${D.area} · ★ ${D.rating}`;
+      if (D.pureVeg) {
+        const nvBtn = document.querySelector('[data-rdiet="nonveg"]');
+        if (nvBtn) nvBtn.hidden = true;
+        const pb = document.getElementById("rPhotoBadge");
+        if (pb) pb.textContent = "100% Pure Veg · ₹0 Hall Rent";
+      }
+
+      const qrHref = D.key && D.key !== "zayka" ? `qr.html?v=${encodeURIComponent(D.key)}` : "qr.html";
+      document.querySelectorAll('a[href="qr.html"], .js-qr-link').forEach(a => { a.href = qrHref; });
+
       // QR URL pointing to separate qr.html page (colorful Navy-Pink QR)
-      const qrTarget = new URL("qr.html", location.href).href;
+      const qrTarget = new URL(qrHref, location.href).href;
       const qrSrc = "https://api.qrserver.com/v1/create-qr-code/?size=300x300&margin=6&color=122646&bgcolor=FFFFFF&ecc=H&data=" + encodeURIComponent(qrTarget);
       document.getElementById("rHeroQr").src = qrSrc;
       document.getElementById("rStandQr").src = qrSrc;
@@ -376,11 +580,11 @@
           ctx.textAlign = "center";
           ctx.fillStyle = "#FFD000";
           ctx.font = "bold 46px 'Rozha One', Georgia, serif";
-          ctx.fillText("Zayka Courtyard", 360, 96);
+          ctx.fillText(D.shortName, 360, 96);
 
           ctx.fillStyle = "#FFFDF7";
           ctx.font = "600 22px system-ui, sans-serif";
-          ctx.fillText("Restaurant & Café · Swaroop Nagar, Kanpur", 360, 134);
+          ctx.fillText(`${D.area} · Kanpur Party Adda`, 360, 134);
 
           ctx.fillStyle = "#FF2E7E";
           ctx.beginPath();
@@ -479,8 +683,8 @@
           ctx.font = "bold 25px system-ui, sans-serif";
           ctx.fillText("Powered by PartyBala — Har Party Ekdum Jhakaas!", 360, 872);
           ctx.fillStyle = "#FFFDF7";
-          ctx.font = "600 20px system-ui, sans-serif";
-          ctx.fillText("7/112 Swaroop Nagar, Kanpur · +91 89330 73307", 360, 912);
+          ctx.font = "600 18px system-ui, sans-serif";
+          ctx.fillText(`${D.area} · +91 89330 73307`, 360, 912);
 
           return canvas.toDataURL("image/png");
         }
@@ -494,7 +698,7 @@
             dataUrl = await renderQrCard(false);
           }
           const a = document.createElement("a");
-          a.download = "Zayka-Courtyard-PartyBala-QR.png";
+          a.download = `${D.shortName.replace(/\s+/g, "-")}-PartyBala-QR.png`;
           a.href = dataUrl;
           document.body.appendChild(a);
           a.click();
@@ -607,6 +811,11 @@
       }
       const gRange = document.getElementById("rGuestRange");
       const gVal = document.getElementById("rGuestVal");
+      gRange.min = D.minGuests || 15;
+      gRange.max = D.maxGuests || 120;
+      gRange.step = D.maxGuests && D.maxGuests <= 40 ? 2 : 5;
+      gRange.value = guests;
+      gVal.textContent = guests;
       gRange.addEventListener("input", () => {
         guests = Number(gRange.value);
         gVal.textContent = guests;
@@ -687,6 +896,163 @@
       });
       searchEl.addEventListener("input", renderMenu);
       renderMenu();
+
+      // Dynamic Jashn-Adaptive Restaurant Party Booking Form
+      const JASHN_CONFIG = [
+        {
+          key: "Birthday Bash",
+          mood: "Cake, balloons aur dhoom-dhamaka — bas apni birthday vibe chuno!",
+          themes: ["Pastel Balloon Arch", "Neon & Glow", "Jungle / Kids Cartoon", "Bollywood Retro", "Surprise Cake Reveal"],
+          services: ["Balloon & Theme Decor", "Custom Designer Cake", "DJ & Music", "Photographer & Reels", "Magic Show / Kids Games", "Anchor Host"]
+        },
+        {
+          key: "Kitty Gang",
+          mood: "Tambola, mocktails aur non-stop gupshup — girls gang ke liye perfect!",
+          themes: ["Desi Chai & Tambola", "Boho Floral Pink", "Bollywood Diva Night", "Royal Maharani", "Pajama & Mocktails"],
+          services: ["Tambola & Mic Host", "Live Mocktail Bar", "Photo Booth & Reels", "Mehendi Corner", "Return Gifts", "DJ Music"]
+        },
+        {
+          key: "Anniversary / Couple",
+          mood: "Romantic lights, soft music aur yaadgaar dinner — dil jeetne wala setup!",
+          themes: ["Candlelight & Roses", "Fairy Lights & Polaroid", "Royal Gold & White", "Acoustic Sunset"],
+          services: ["Candlelight Table Decor", "Acoustic Guitarist", "Couple Cake", "Candid Photography", "Bouquet & Surprise"]
+        },
+        {
+          key: "Roka / Sagai",
+          mood: "Shagun ki mithai aur shahi swagat — parivar ke liye ekdum classy!",
+          themes: ["Marigold & Genda", "Pastel Mogra & Brass", "Shahi Rajwadi", "Sufi Evening"],
+          services: ["Floral Mandap / Backdrop", "Pandit Ji", "Dhol & Swagat", "Photographer & Video", "Live Chaat Counter", "Bridal MUA"]
+        },
+        {
+          key: "Family & Pooja",
+          mood: "Ghar jaisa swaad, satvik safai aur sabhi buzurgon ka aaram!",
+          themes: ["Traditional Haldi-Marigold", "Satvik Pure Veg Thali", "Subah-Shaam Bhajan"],
+          services: ["100% Separate Pure Veg Setup", "Pandit Ji", "Floral Decor", "Family Photography", "Valet Assistance"]
+        },
+        {
+          key: "Office / Team Bash",
+          mood: "Team bonding, awards aur stress-free office party!",
+          themes: ["Corporate Mixer", "Awards & Karaoke", "Match Screening", "Farewell Fiesta"],
+          services: ["Projector / LED Screen", "Cordless Mic & Sound", "Anchor / Emcee", "Mocktail Bar", "Team Photography"]
+        }
+      ];
+
+      let selJashn = JASHN_CONFIG[0];
+      let selTheme = selJashn.themes[0];
+      let selPkg = D.packages[1] ? D.packages[1].tier : "Silver";
+      let selGuests = D.defaultGuests || 45;
+      const selSvcs = new Set();
+      const bRange = document.getElementById("rBookGuests");
+      bRange.min = D.minGuests || 15;
+      bRange.max = D.maxGuests || 120;
+      bRange.step = D.maxGuests && D.maxGuests <= 40 ? 2 : 5;
+      bRange.value = selGuests;
+      document.getElementById("rBookGuestsVal").textContent = selGuests;
+
+      document.getElementById("rBookHeading").textContent = `${D.shortName} Mein Apni Party Plan Karo!`;
+      document.getElementById("rPrevRest").textContent = D.shortName;
+
+      function renderPartyForm() {
+        document.getElementById("rJashnBar").innerHTML = JASHN_CONFIG.map(j =>
+          `<button type="button" class="rest-book__jbtn" data-jashn="${j.key}" aria-pressed="${j.key === selJashn.key}">${j.key}</button>`
+        ).join("");
+        document.getElementById("rJashnMood").textContent = selJashn.mood;
+
+        document.getElementById("rThemeChips").innerHTML = selJashn.themes.map(t =>
+          `<button type="button" class="rest-book__chip" data-theme="${t}" aria-pressed="${t === selTheme}">${t}</button>`
+        ).join("");
+
+        const pkgOpts = [...D.packages.map(p => ({ k: p.tier, lbl: `${p.tier} (${INR(p.price)}/p)` })), { k: "Custom", lbl: "Custom Menu" }];
+        document.getElementById("rPkgChips").innerHTML = pkgOpts.map(p =>
+          `<button type="button" class="rest-book__chip" data-bpkg="${p.k}" aria-pressed="${p.k === selPkg}">${p.lbl}</button>`
+        ).join("");
+
+        document.getElementById("rSvcChips").innerHTML = selJashn.services.map(s =>
+          `<button type="button" class="rest-book__chip" data-bsvc="${s}" aria-pressed="${selSvcs.has(s)}">${selSvcs.has(s) ? "✓ " : "+ "}${s}</button>`
+        ).join("");
+
+        document.getElementById("rPrevJashn").textContent = selJashn.key;
+        document.getElementById("rPrevPkg").textContent = selPkg === "Custom" ? "Custom" : selPkg;
+        document.getElementById("rPrevGuests").textContent = String(selGuests);
+        const dVal = document.getElementById("rBookDate").value;
+        const isFlex = document.getElementById("rBookFlex").checked;
+        document.getElementById("rPrevDate").textContent = isFlex ? "Flexible" : (dVal || "—");
+        document.getElementById("rPrevSvcs").textContent = selTheme + (selSvcs.size ? ` · ${[...selSvcs].join(", ")}` : "");
+      }
+
+      document.getElementById("rPartyForm").addEventListener("click", e => {
+        const jb = e.target.closest("[data-jashn]");
+        if (jb) {
+          selJashn = JASHN_CONFIG.find(x => x.key === jb.dataset.jashn) || JASHN_CONFIG[0];
+          selTheme = selJashn.themes[0];
+          selSvcs.clear();
+          renderPartyForm();
+          return;
+        }
+        const tb = e.target.closest("[data-theme]");
+        if (tb) { selTheme = tb.dataset.theme; renderPartyForm(); return; }
+        const pb = e.target.closest("[data-bpkg]");
+        if (pb) { selPkg = pb.dataset.bpkg; renderPartyForm(); return; }
+        const sb = e.target.closest("[data-bsvc]");
+        if (sb) {
+          const s = sb.dataset.bsvc;
+          selSvcs.has(s) ? selSvcs.delete(s) : selSvcs.add(s);
+          renderPartyForm();
+        }
+      });
+
+      document.getElementById("rBookGuests").addEventListener("input", e => {
+        selGuests = Number(e.target.value);
+        document.getElementById("rBookGuestsVal").textContent = selGuests;
+        renderPartyForm();
+      });
+      document.getElementById("rBookDate").addEventListener("change", renderPartyForm);
+      document.getElementById("rBookFlex").addEventListener("change", renderPartyForm);
+
+      document.getElementById("rPartyForm").addEventListener("submit", e => {
+        e.preventDefault();
+        const name = document.getElementById("rBookName").value.trim();
+        const phone = document.getElementById("rBookPhone").value.replace(/\D/g, "");
+        const errEl = document.getElementById("rBookErr");
+        if (!name || phone.length !== 10) {
+          errEl.textContent = "Please apna naam aur 10-digit WhatsApp number sahi daalein!";
+          errEl.hidden = false;
+          return;
+        }
+        errEl.hidden = true;
+        const notes = document.getElementById("rBookNotes").value.trim();
+        const dateTxt = document.getElementById("rPrevDate").textContent;
+        const svcTxt = selSvcs.size ? [...selSvcs].join(", ") : "Standard Venue + Food";
+        const msg = `Namaste PartyBala! Mujhe ${D.name} (${D.area}) mein party book karni hai:\n• Jashn: ${selJashn.key}\n• Theme: ${selTheme}\n• Package: ${selPkg}\n• Mehmaan: ~${selGuests}\n• Date: ${dateTxt}\n• Services: ${svcTxt}\n• Name: ${name} (+91 ${phone})${notes ? `\n• Notes: ${notes}` : ""}`;
+        document.getElementById("rBookWaLink").href = `https://wa.me/${D.whatsapp}?text=${encodeURIComponent(msg)}`;
+        document.getElementById("rPrevFoot").textContent = "PB · READY";
+        document.getElementById("rBookSuccess").hidden = false;
+        document.getElementById("rBookSuccess").scrollIntoView({ behavior: "smooth", block: "nearest" });
+      });
+
+      let curStep = 1;
+      function showStep(n) {
+        curStep = Math.max(1, Math.min(3, n));
+        document.querySelectorAll(".rest-step-pane").forEach(p => { p.hidden = Number(p.dataset.step) !== curStep; });
+        document.querySelectorAll("[data-gostep]").forEach(b => {
+          const s = Number(b.dataset.gostep);
+          b.classList.toggle("is-on", s === curStep);
+          b.classList.toggle("is-done", s < curStep);
+        });
+        document.getElementById("rStepBarFill").style.width = `${(curStep / 3) * 100}%`;
+        document.getElementById("rStepCounter").textContent = `Step ${curStep} of 3`;
+        document.getElementById("rStepPrev").hidden = curStep === 1;
+        document.getElementById("rStepNext").hidden = curStep === 3;
+        document.getElementById("rStepSubmit").hidden = curStep !== 3;
+        document.getElementById("rBookErr").hidden = true;
+      }
+
+      document.getElementById("rStepNext").addEventListener("click", () => showStep(curStep + 1));
+      document.getElementById("rStepPrev").addEventListener("click", () => showStep(curStep - 1));
+      document.querySelectorAll("[data-gostep]").forEach(b => b.addEventListener("click", () => showStep(Number(b.dataset.gostep))));
+
+      renderPartyForm();
+      showStep(1);
     })();
   </script>
   <script src="../assets/nav-mobile.js"></script>

@@ -19,11 +19,11 @@
   <header class="qr-header">
     <div class="qr-header__bar">
       <div class="qr-brand">
-        <span class="qr-brand__crest">ZC</span>
+        <span class="qr-brand__crest" id="qMono">ZC</span>
         <div>
           <span class="qr-brand__pill">Table QR Digital Menu · Powered by PartyBala</span>
-          <h1>Zayka Courtyard Restaurant &amp; Café</h1>
-          <p>Swaroop Nagar, Kanpur · Open 11:30 AM – 11:30 PM · ★ 4.8</p>
+          <h1 id="qBrandFull">Zayka Courtyard Restaurant &amp; Café</h1>
+          <p id="qBrandMeta">Swaroop Nagar, Kanpur · Open 11:30 AM – 11:30 PM · ★ 4.8</p>
         </div>
       </div>
 
@@ -45,7 +45,7 @@
     </div>
 
     <div class="qr-dialogue">
-      <strong>“Pet Pooja Bhi Royal, Gupshup Bhi Non-Stop!”</strong>
+      <strong id="qTagline">“Pet Pooja Bhi Royal, Gupshup Bhi Non-Stop!”</strong>
       <span>Waiter ko bulane ki tension chhodo — bas pasand ki dish chuno, thali bharo aur seedha table order bhejo!</span>
     </div>
 
@@ -128,25 +128,25 @@
     <!-- TAB 3: RESTAURANT PROFILE & INFO -->
     <section id="qPanelInfo" hidden aria-label="Restaurant details and Wi-Fi">
       <div class="rest-brandbox">
-        <span class="rest-kicker">Zayka Courtyard × PartyBala</span>
-        <h2 class="rest-h2" style="font-size:32px">Swaroop Nagar Ka Apna Party Adda</h2>
-        <p><strong>Hinglish Tagline:</strong> “Pet Pooja Bhi Royal, Gupshup Bhi Non-Stop!”</p>
-        <p><strong>Address:</strong> 7/112 Swaroop Nagar Main Road (Near Motijheel), Kanpur 208002</p>
-        <p><strong>Timings:</strong> 11:30 AM – 11:30 PM (Open All Days)</p>
-        <p><strong>Guest Wi-Fi:</strong> <code>Zayka_Guest_5G</code> · <strong>Parking:</strong> Free Valet (30 Cars)</p>
+        <span class="rest-kicker" id="qInfoKicker">Zayka Courtyard × PartyBala</span>
+        <h2 class="rest-h2" style="font-size:32px" id="qInfoTitle">Swaroop Nagar Ka Apna Party Adda</h2>
+        <p><strong>Hinglish Tagline:</strong> <span id="qInfoTag">“Pet Pooja Bhi Royal, Gupshup Bhi Non-Stop!”</span></p>
+        <p><strong>Address:</strong> <span id="qInfoAddr">7/112 Swaroop Nagar Main Road (Near Motijheel), Kanpur 208002</span></p>
+        <p><strong>Timings:</strong> <span id="qInfoHours">11:30 AM – 11:30 PM (Open All Days)</span></p>
+        <p><strong>Guest Wi-Fi:</strong> <code id="qInfoWifi">Zayka_Guest_5G</code> · <strong>Parking:</strong> <span id="qInfoPark">Free Valet (30 Cars)</span></p>
         <ul class="rest-facts" id="qFacts"></ul>
         <div style="margin-top:20px;display:flex;flex-wrap:wrap;gap:10px">
-          <a class="btn btn--rani btn--sm" href="index.html">Poora Restaurant Profile Dekho →</a>
-          <a class="btn btn--haldi btn--sm" href="../venue.html">Sabhi Kanpur Thikane (6) ↗</a>
+          <a class="btn btn--rani btn--sm js-rest-home" href="index.html">Poora Restaurant Profile Dekho →</a>
+          <a class="btn btn--haldi btn--sm" href="../venue.html">Sabhi Kanpur Thikane ↗</a>
         </div>
       </div>
     </section>
 
     <!-- RESTAURANT RATING WIDGET -->
-    <section class="qr-ratebox" aria-label="Rate Zayka Courtyard">
+    <section class="qr-ratebox" aria-label="Rate Restaurant">
       <span class="rest-kicker">Aapka Feedback = Humara Swaad</span>
       <h3>Aaj Ka Khana &amp; Service Kaisi Lagi?</h3>
-      <p>Zayka Courtyard ko rate karein — bas ek tap mein!</p>
+      <p id="qRateSub">Zayka Courtyard ko rate karein — bas ek tap mein!</p>
       <div class="qr-stars" id="qrStars" role="radiogroup" aria-label="Star rating">
         <button type="button" data-star="1" aria-label="1 star">★</button>
         <button type="button" data-star="2" aria-label="2 stars">★</button>
@@ -188,8 +188,8 @@
 
     <div class="qr-foot">
       <strong>Dil Se Kanpur, Dil Se Pet-Pooja!</strong>
-      <p>Zayka Courtyard Restaurant &amp; Café · PartyBala — Har Party Ekdum Jhakaas!</p>
-      <a class="btn btn--haldi btn--sm" href="index.html">Open Restaurant Website →</a>
+      <p id="qFootSub">Zayka Courtyard Restaurant &amp; Café · PartyBala — Har Party Ekdum Jhakaas!</p>
+      <a class="btn btn--haldi btn--sm js-rest-home" href="index.html">Open Restaurant Website →</a>
     </div>
   </main>
 
@@ -210,6 +210,28 @@
       let activeCat = "all";
       let activeDiet = "all";
       const cart = new Map();
+
+      // Dynamic Restaurant Branding Hydration
+      document.title = `Table QR Menu — ${D.name} | PartyBala`;
+      document.getElementById("qMono").textContent = D.monogram;
+      document.getElementById("qBrandFull").textContent = D.name;
+      document.getElementById("qBrandMeta").textContent = `${D.area} · Open ${D.hours.replace(" (Open All Days)", "")} · ★ ${D.rating}`;
+      document.getElementById("qTagline").textContent = `“${D.tagline}”`;
+      document.getElementById("qInfoKicker").textContent = `${D.shortName} × PartyBala`;
+      document.getElementById("qInfoTitle").textContent = `${D.area.split(",")[0]} Ka Apna Party Adda`;
+      document.getElementById("qInfoTag").textContent = `“${D.tagline}”`;
+      document.getElementById("qInfoAddr").textContent = D.address;
+      document.getElementById("qInfoHours").textContent = D.hours;
+      document.getElementById("qInfoWifi").textContent = D.wifiName;
+      document.getElementById("qInfoPark").textContent = D.parking;
+      document.getElementById("qRateSub").textContent = `${D.shortName} ko rate karein — bas ek tap mein!`;
+      document.getElementById("qFootSub").textContent = `${D.name} · PartyBala — Har Party Ekdum Jhakaas!`;
+      if (D.pureVeg) {
+        const nvBtn = document.querySelector('[data-qdiet="nonveg"]');
+        if (nvBtn) nvBtn.hidden = true;
+      }
+      const restHomeHref = D.key && D.key !== "zayka" ? `index.html?v=${encodeURIComponent(D.key)}` : "index.html";
+      document.querySelectorAll(".js-rest-home").forEach(a => { a.href = restHomeHref; });
 
       // Read ?table=T-05 if scanned from specific table tent
       const params = new URLSearchParams(location.search);
@@ -242,7 +264,7 @@
       document.getElementById("qFacts").innerHTML = D.highlights.map(h => `<li>${h}</li>`).join("");
 
       // Render Packages with live guest estimator
-      let qGuests = 45;
+      let qGuests = D.defaultGuests || 45;
       function renderQPackages() {
         document.getElementById("qPkgGrid").innerHTML = D.packages.map(p => {
           const savePerPlate = p.oldPrice - p.price;
@@ -274,6 +296,11 @@
       }
       const qGRange = document.getElementById("qGuestRange");
       const qGVal = document.getElementById("qGuestVal");
+      qGRange.min = D.minGuests || 15;
+      qGRange.max = D.maxGuests || 120;
+      qGRange.step = D.maxGuests && D.maxGuests <= 40 ? 2 : 5;
+      qGRange.value = qGuests;
+      qGVal.textContent = qGuests;
       qGRange.addEventListener("input", () => {
         qGuests = Number(qGRange.value);
         qGVal.textContent = qGuests;

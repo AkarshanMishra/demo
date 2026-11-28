@@ -15,7 +15,7 @@
   <link
     href="https://fonts.googleapis.com/css2?family=Hind:wght@400;500;600;700&family=Rozha+One&family=Teko:wght@500;600&family=Yatra+One&display=swap"
     rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=3">
   <link rel="stylesheet" href="assets/nav-mobile.css">
 </head>
 
@@ -287,8 +287,8 @@
       <!-- Sticky Breadcrumb & Quick Jump Bar -->
       <div class="vp-crumbbar" id="vpCrumbBar">
         <div class="wrap vp-crumbbar__inner">
-          <button type="button" class="vp-back-btn" id="vpBackToList">← Sabhi Venues Ki List (<span
-              class="js-venue-total">6</span>)</button>
+          <button type="button" class="vp-back-btn" id="vpBackToList">← All Venues (<span
+              class="js-venue-total">7</span>)</button>
           <div class="vp-crumbbar__name">
             <span class="vp-crumbbar__type" id="vpCrumbType">Lawn &amp; Banquet</span>
             <strong id="vpCrumbName">Darbar Heritage Lawn</strong>
@@ -297,6 +297,7 @@
             <a href="#venue-details">X-Ray &amp; Spaces</a>
             <a href="#venue-packages">Packages</a>
             <a href="#venue-menu">Menu</a>
+            <a href="#venue-book">Book Party</a>
             <a href="#venue-terms">T&amp;C</a>
           </nav>
         </div>
@@ -446,7 +447,7 @@
               <h2 class="title">Khaane Mein Kya Hai?</h2>
             </div>
             <div class="vp-menu-top-actions">
-              <a class="btn btn--haldi" href="#venue-terms">Booking T&amp;C Dekho ↓</a>
+              <a class="btn btn--haldi" href="#venue-terms">Booking T&amp;C Dekho</a>
             </div>
           </div>
 
@@ -500,7 +501,133 @@
         </div>
       </section>
 
-      <!-- 04. VENUE TERMS & CONDITIONS -->
+      <!-- 04. 3-STEP HINGLISH PARTY BOOKING FORM -->
+      <section class="rest-book scallop" id="venue-book" aria-label="Plan your party at this venue">
+        <div class="wrap">
+          <p class="vp-kicker vp-kicker--dark vp-kicker--pill">1-Minute Party Planner · Har Jashn Ke Hisaab Se</p>
+          <h2 class="title" id="vpBookHeading" style="margin-bottom:8px">Apni Party Yahin Plan Karo!</h2>
+          <p style="margin:0 0 22px;max-width:640px">Jashn chuno — form apne aap theme aur services ke hisaab se badal jayega. 3 chhote steps bharo aur seedha WhatsApp par booking lock karo!</p>
+
+          <div class="rest-book__grid">
+            <form class="rest-book__card" id="vpPartyForm" novalidate>
+              <div class="rest-book__ribbon" aria-hidden="true"></div>
+              <div class="rest-steps" role="tablist" aria-label="Party planning steps">
+                <button type="button" class="rest-step-pill is-on" data-vgostep="1">1. Mauka &amp; Theme</button>
+                <button type="button" class="rest-step-pill" data-vgostep="2">2. Mehmaan &amp; Setup</button>
+                <button type="button" class="rest-step-pill" data-vgostep="3">3. Aapki Details</button>
+              </div>
+              <div class="rest-step-bar" aria-hidden="true"><i id="vpStepBarFill"></i></div>
+
+              <div class="vp-step-pane" data-vstep="1">
+                <div class="rest-step-head">
+                  <h3>Kaunsa Jashn Hai? Mood Set Karein!</h3>
+                  <p>Jashn chuno — theme aur party setup apne aap set ho jayega!</p>
+                </div>
+                <div class="rest-book__field">
+                  <span class="rest-book__label">Jashn Chuno</span>
+                  <div class="rest-book__jashnbar" id="vpJashnBar" role="radiogroup" aria-label="Select celebration type"></div>
+                  <div class="rest-book__mood" id="vpJashnMood"></div>
+                </div>
+                <div class="rest-book__field">
+                  <span class="rest-book__label">Party Theme</span>
+                  <div class="rest-book__chips" id="vpThemeChips" role="radiogroup" aria-label="Select theme"></div>
+                </div>
+                <div class="rest-book__field">
+                  <span class="rest-book__label">PartyBala Package</span>
+                  <div class="rest-book__chips" id="vpPkgChips" role="radiogroup" aria-label="Select package"></div>
+                </div>
+              </div>
+
+              <div class="vp-step-pane" data-vstep="2" hidden>
+                <div class="rest-step-head">
+                  <h3>Kitne Log, Kab Aur Kya-Kya Chahiye?</h3>
+                  <p>Apne hisaab se mehmaan, date aur extra masti add karo!</p>
+                </div>
+                <div class="rest-book__row2 rest-book__field">
+                  <div>
+                    <label class="rest-book__label" for="vpBookGuests">Kitne Mehmaan? (<b id="vpBookGuestsVal">45</b>)</label>
+                    <input id="vpBookGuests" type="range" min="4" max="120" step="2" value="45" style="width:100%;accent-color:var(--rani)">
+                  </div>
+                  <div>
+                    <label class="rest-book__label" for="vpBookDate">Party Date</label>
+                    <input class="rest-book__input" id="vpBookDate" type="date">
+                    <label style="display:flex;align-items:center;gap:6px;font-size:12.5px;margin-top:5px;cursor:pointer">
+                      <input id="vpBookFlex" type="checkbox"> Date abhi pakki nahi hai
+                    </label>
+                  </div>
+                </div>
+                <div class="rest-book__field">
+                  <span class="rest-book__label">Extra Services Chahiye? (Multi-select)</span>
+                  <div class="rest-book__chips" id="vpSvcChips" aria-label="Extra services"></div>
+                </div>
+              </div>
+
+              <div class="vp-step-pane" data-vstep="3" hidden>
+                <div class="rest-step-head">
+                  <h3>Bas Naam Aur Number Do, Baaki Hum Sambhal Lenge!</h3>
+                  <p>Seedha WhatsApp par instant confirmation aur zero tension deal!</p>
+                </div>
+                <div class="rest-book__row2 rest-book__field">
+                  <div>
+                    <label class="rest-book__label" for="vpBookName">Aapka Naam *</label>
+                    <input class="rest-book__input" id="vpBookName" type="text" placeholder="e.g. Ananya Sharma" required>
+                  </div>
+                  <div>
+                    <label class="rest-book__label" for="vpBookPhone">WhatsApp Mobile No *</label>
+                    <div class="rest-book__phone">
+                      <span>+91</span>
+                      <input id="vpBookPhone" type="tel" inputmode="numeric" maxlength="10" placeholder="9876543210" required>
+                    </div>
+                  </div>
+                </div>
+                <div class="rest-book__field">
+                  <label class="rest-book__label" for="vpBookNotes">Koi Special Requirement? <small>(optional)</small></label>
+                  <textarea class="rest-book__textarea" id="vpBookNotes" rows="3" placeholder="e.g. Pure veg counter alag, kids high chairs, surprise cake entry..."></textarea>
+                </div>
+              </div>
+
+              <p class="rest-book__err" id="vpBookErr" hidden></p>
+              <div class="rest-book__nav">
+                <button type="button" class="btn btn--line btn--sm" id="vpStepPrev" hidden>← Peeche</button>
+                <span style="font-size:12.5px;font-weight:700;color:var(--kattha-2)" id="vpStepCounter">Step 1 of 3</span>
+                <button type="button" class="btn btn--haldi" id="vpStepNext">Aage Badho →</button>
+                <button type="submit" class="btn btn--rani" id="vpStepSubmit" hidden>Party Plan Lock Karo →</button>
+              </div>
+            </form>
+
+            <!-- Nimantran Live Party Card -->
+            <aside class="card" aria-label="Live party invitation card preview" style="position:sticky;top:148px">
+              <svg class="card__toran" aria-hidden="true">
+                <rect width="100%" height="100%" fill="url(#toranPat)" />
+              </svg>
+              <div class="card__inner">
+                <img class="card__logo" src="assets/partybala-logo-128.webp" alt="PartyBala" width="48" height="48">
+                <p class="card__presents">PartyBala sadar aamantrit karta hai</p>
+                <p class="card__shubh" lang="hi">शुभ अवसर</p>
+                <p class="card__occ" id="vpPrevJashn">Birthday Bash</p>
+                <div class="card__guests"><span id="vpPrevGuests">45</span><small>mehmaan</small></div>
+                <dl class="card__meta">
+                  <div><dt>Tithi</dt><dd id="vpPrevDate">Flexible</dd></div>
+                  <div><dt>Sthaan</dt><dd id="vpPrevRest">Venue</dd></div>
+                  <div><dt>Package</dt><dd id="vpPrevPkg">Silver</dd></div>
+                </dl>
+                <div class="card__thali">
+                  <span class="card__k">Theme &amp; Services</span>
+                  <p id="vpPrevSvcs">Pastel Balloon Arch</p>
+                </div>
+                <div class="card__foot"><span id="vpPrevFoot">PB · DRAFT</span></div>
+                <div id="vpBookSuccess" hidden style="margin-top:14px;background:rgba(18,38,70,.92);border:2px solid var(--haldi);border-radius:14px;padding:12px">
+                  <strong style="color:var(--haldi);display:block;margin-bottom:4px">Party Plan Ready! 🎉</strong>
+                  <span style="font-size:12.5px;display:block;margin-bottom:10px;color:#fff">Neeche click karke seedha WhatsApp par apna party plan bhejein:</span>
+                  <a class="btn btn--haldi btn--sm" id="vpBookWaLink" href="#" target="_blank" rel="noopener" style="width:100%">WhatsApp Pe Confirm Karo ↗</a>
+                </div>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </section>
+
+      <!-- 05. VENUE TERMS & CONDITIONS -->
       <section class="vp-terms scallop" id="venue-terms" aria-label="Venue terms and conditions">
         <div class="wrap">
           <div class="vp-head">
@@ -553,6 +680,24 @@
       </section>
 
     </div><!-- /#vpProfileView -->
+
+    <!-- Booking T&C Modal Popup -->
+    <div class="vp-modal" id="vpTermsModal" hidden role="dialog" aria-modal="true" aria-labelledby="vpModalTitle">
+      <div class="vp-modal__box">
+        <div class="vp-modal__head">
+          <div>
+            <span class="vp-kicker vp-kicker--dark vp-kicker--pill" id="vpModalKicker">Seedhi Baat, No Bakwas · Booking T&amp;C</span>
+            <h3 id="vpModalTitle">Pakki Baat, Zero Jhatka!</h3>
+          </div>
+          <button type="button" class="vp-modal__close" id="vpModalClose" aria-label="Close T&amp;C popup">✕</button>
+        </div>
+        <div class="vp-modal__grid" id="vpModalGrid"></div>
+        <div class="vp-modal__foot">
+          <p id="vpModalSummary"></p>
+          <a class="btn btn--haldi btn--sm" id="vpModalWa" href="https://wa.me/918933073307" target="_blank" rel="noopener">Koi Doubt Hai? WhatsApp Karo ↗</a>
+        </div>
+      </div>
+    </div>
 
   </main>
 
@@ -1425,6 +1570,78 @@
                                 title: "GST & Deposit", body: "Applicable GST extra hai. ₹10,000 refundable damage deposit event ke 48 ghante baad wapas milta hai." }
   ],
                   termsSummary: "Includes complimentary 4-person Awadhi menu tasting + peaceful Cantt driveway parking!"
+  },
+  {
+    id: "grillista-restaurant",
+    num: "07",
+    name: "Grillista",
+    area: "Barra, Kanpur",
+    primaryType: "Restaurant",
+    types: ["restaurant", "veg"],
+    capBucket: "small",
+    vibeBadge: "100% Pure Veg · Barra",
+    taglineQuote: "“Smoky Grills, Chill Vibes — Barra Ka Sabse Jhakaas 100% Pure Veg Party Adda!”",
+    capacityLabel: "4 – 40 Mehmaan",
+    shortCap: "4–40",
+    typeLabel: "Pure Veg Grill Restaurant + Party Zone",
+    dietLabel: "100% Pure Veg Kitchen",
+    parkingLabel: "Easy Street & Valet",
+    roomsLabel: "1 Private Party Zone",
+    startingPrice: 499,
+    defaultGuests: 20,
+    rating: "4.8",
+    heroImg: U("1555396273-367ea4eb4db5"),
+    tagline: "Barra, Kanpur mein World Bank ke paas Grillista — birthdays, kitty parties, family dinners & live grill platters ke liye ekdum perfect adda!",
+    about: "Ground Floor, HIG/03, near World Bank, Zone 17, C/01 Block, Barra, Kanpur mein sthit Grillista apni smoky tandoor platters, sizzlers aur cozy private party space ke liye jaana jaata hai.",
+    highlights: [
+      "Prime Barra address — near World Bank, Zone 17, C/01 Block",
+      "₹0 Hall Rental jab minimum 20+ plates book hon",
+      "Free Birthday Cake Table + Balloon Backdrop Setup",
+      "Live Grill Platters, Sizzlers & Thick Shakes"
+    ],
+    occasions: ["Birthday Bash", "Kitty Party", "Family Dinner", "Anniversary", "Friends Treat"],
+    gallery: [
+      { tab: "Grill Lounge", title: "Grillista Main Dining Floor", sub: "Up to 40 guests · Warm modern seating & cozy booths", src: U("1555396273-367ea4eb4db5") },
+      { tab: "Party Zone", title: "Private Party Zone", sub: "15–30 guests · Balloon arch & music setup", src: U("1694043325785-d841a964257f") },
+      { tab: "Live Kitchen", title: "Sizzlers, Tandoor & Mocktail Bar", sub: "Fresh smoky starters served sizzling hot", src: U("1601050690597-df0568f70950") },
+      { tab: "Kitty Tables", title: "Chai & Gupshup Lounge", sub: "4–15 guests · Cozy café tables", src: U("1767114915989-c6ab3c8fc42e") }
+    ],
+    spaces: [
+      { name: "Grillista Main Dining Hall", kind: "Restaurant Floor", cap: "28 Seating · 40 Floating", pct: 95 },
+      { name: "Grillista Private Party Zone", kind: "Indoor AC", cap: "15 Seating · 25 Floating", pct: 68 },
+      { name: "World Bank Café Corner", kind: "Semi-Private", cap: "4 Seating · 12 Floating", pct: 35 }
+    ],
+    facts: [
+      ["Pata / Landmark", "Ground Floor, HIG/03, near World Bank, Zone 17, C/01 Block, Barra, Kanpur, Uttar Pradesh 208027"],
+      ["Venue Type", "Grill Restaurant + Private Party Zone"],
+      ["Khaane ka Genre", "Grills, North Indian, Tandoor, Chinese, Sizzlers"],
+      ["Event Timings", "11:30 AM – 11:30 PM"],
+      ["Parking Scene", "Easy Street & Valet Parking"],
+      ["Cake Policy", "Outside birthday cake allowed with ₹0 cutting fee"]
+    ],
+    amenities: ["100% Pure Veg Kitchen", "No Hall Rental (20+ Guests)", "Zero Cakeage Fee", "Music & Mic", "Valet Parking", "Live Grill Counter"],
+    packages: [
+      { num: "01 / Standard", name: "Standard Party Pack", sub: "Chai, Gupshup & Budget Mein Full Dhamaka (4–15 guests)", items: ["Unlimited Masala Chai, Cold Coffee & Lime Soda", "3 Crispy Veg Starters", "1 Pasta + 1 Paneer Gravy + Dal + Breads", "Gulab Jamun with Ice Cream", "3 Hours Cozy Corner + Mic"], price: 499, feat: false },
+      { num: "02 / Silver ★", name: "Silver Celebration Pack", sub: "Birthdays & Kitty Dhamaka (15–30 guests)", items: ["2 Welcome Mocktails", "4 Pure Veg Starters (Paneer Tikka, Chilli Paneer, Crispy Corn, Hara Bhara Kebab)", "2 Main Course + Dal Makhani + Jeera Rice + Naan", "2 Desserts (Brownie + Gulab Jamun)", "Private Party Zone + Balloon Arch + Music"], price: 749, feat: true },
+      { num: "03 / Gold VIP", name: "Gold Royal Feast", sub: "Grand Family Celebrations & Floor Buyout (25–40 guests)", items: ["Full Mocktail Bar + Chai Station", "6 Gourmet Veg Starters + Live Grill & Chaat", "3 Main Course + Subz Dum Biryani + Assorted Breads", "3 Desserts", "Exclusive Floor Buyout (4 hours)"], price: 1099, feat: false }
+    ],
+    menu: [
+      { name: "Afghani Malai Paneer Tikka", cat: "starters", catLabel: "Tandoor & Grill", diet: "veg", tag: "Bestseller", desc: "Char-grilled cottage cheese in cashew cream" },
+      { name: "Hara Bhara Kebab", cat: "starters", catLabel: "Tandoor & Grill", diet: "veg", tag: "Pure Veg", desc: "Spinach & green pea patties stuffed with paneer" },
+      { name: "Zayka Special Paneer Butter Masala", cat: "main", catLabel: "Main Course", diet: "veg", tag: "Kanpur Hit", desc: "Silky tomato-cashew makhani gravy" },
+      { name: "24-Hour Slow-Cooked Dal Makhani", cat: "main", catLabel: "Main Course", diet: "veg", tag: "Signature", desc: "Overnight simmered creamy black dal" },
+      { name: "Belgian Choco Cold Coffee", cat: "drinks", catLabel: "Mocktails", diet: "veg", tag: "Café Fav", desc: "Thick chocolate cold coffee" },
+      { name: "Sizzling Walnut Brownie", cat: "desserts", catLabel: "Desserts", diet: "veg", tag: "Crowd Fav", desc: "Warm brownie with vanilla scoop" }
+    ],
+    terms: [
+      { title: "Zero Hall Rental Rule", body: "Minimum 20 guests ki per-plate booking par alag se koi hall/space charge nahi lagta." },
+      { title: "Slot Duration (3 Hours)", body: "Har party booking 3 ghante ki hoti hai." },
+      { title: "Advance & Final Bill", body: "25% token advance se booking lock hoti hai." },
+      { title: "Cake & Balloon Décor", body: "Bahar ka birthday cake bilkul free laa sakte hain." },
+      { title: "Cancel & Date Shift", body: "7 din pehle inform karne par 100% advance agle 90 din mein adjust ho jata hai." },
+      { title: "GST Policy", body: "Standard 5% restaurant GST package bill par extra lagu hota hai." }
+    ],
+    termsSummary: "Barra's favourite grill & party adda — ₹0 hall rental & ₹0 cake cutting!"
   }
   ];
 
@@ -1516,6 +1733,7 @@
             starting</small><strong>${INR(v.startingPrice)}<small>/plate</small></strong></div>
         <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end">
           ${v.id === "zayka-restaurant" ? `<a class="btn btn--haldi btn--sm" href="restaurant/index.html" onclick="event.stopPropagation()">Restaurant &amp; QR ↗</a>` : ""}
+          ${v.id === "grillista-restaurant" ? `<a class="btn btn--haldi btn--sm" href="restaurant/index.html?v=grillista" onclick="event.stopPropagation()">Restaurant &amp; QR ↗</a>` : ""}
           <span class="btn btn--rani btn--sm">Poora Profile &amp; Menu Dekho →</span>
         </div>
       </div>
@@ -1660,6 +1878,7 @@
 
       renderMenu();
       syncShortlist();
+      if (typeof syncVenuePartyForm === "function") syncVenuePartyForm(v);
     }
 
     function switchDetailTab(tabKey) {
@@ -1769,7 +1988,50 @@
     /* =========================================================
     EVENTS
     ========================================================= */
+    const termsModal = document.getElementById("vpTermsModal");
+    function openTermsModal() {
+      const v = VENUES[activeVenueIdx];
+      if (!v) return;
+      const ruleTags = ["Paisa & Date", "No Tension", "Hisaab-Kitaab", "DJ & Timing", "Bahar Ka Scene", "Bill & Deposit"];
+      document.getElementById("vpModalKicker").textContent = `${v.name} · Booking T&C`;
+      document.getElementById("vpModalTitle").textContent = `${v.name} — Pakki Baat, Zero Jhatka!`;
+      document.getElementById("vpModalGrid").innerHTML = v.terms.map((t, ti) => `
+        <article class="vp-modal__item">
+          <small>Rule 0${ti + 1} · ${ruleTags[ti] || "Important"}</small>
+          <h4>${t.title}</h4>
+          <p>${t.body}</p>
+        </article>`).join("");
+      document.getElementById("vpModalSummary").textContent = v.termsSummary;
+      document.getElementById("vpModalWa").href = document.getElementById("vpTermsWa").href;
+      termsModal.hidden = false;
+      document.body.style.overflow = "hidden";
+    }
+    function closeTermsModal() {
+      termsModal.hidden = true;
+      document.body.style.overflow = "";
+    }
+    document.getElementById("vpModalClose").addEventListener("click", closeTermsModal);
+    termsModal.addEventListener("click", e => { if (e.target === termsModal) closeTermsModal(); });
+    document.addEventListener("keydown", e => { if (e.key === "Escape" && !termsModal.hidden) closeTermsModal(); });
+
     document.addEventListener("click", e => {
+      const tcLink = e.target.closest('a[href="#venue-terms"]');
+      if (tcLink) {
+        e.preventDefault();
+        openTermsModal();
+        return;
+      }
+      const jumpLink = e.target.closest('a[href="#venue-details"], a[href="#venue-packages"], a[href="#venue-menu"], a[href="#venue-book"]');
+      if (jumpLink) {
+        e.preventDefault();
+        const targetEl = document.querySelector(jumpLink.getAttribute("href"));
+        if (targetEl) {
+          const offset = window.innerWidth <= 720 ? 78 : 148;
+          window.scrollTo({ top: targetEl.getBoundingClientRect().top + window.scrollY - offset, behavior: "smooth" });
+          document.querySelectorAll(".vp-crumbbar__jumps a").forEach(a => a.classList.toggle("is-active", a === jumpLink));
+        }
+        return;
+      }
       const typeBtn = e.target.closest("[data-vtype]");
       if (typeBtn) {
         activeTypeFilter = typeBtn.dataset.vtype;
@@ -1882,12 +2144,106 @@
         const idx = VENUES.findIndex(v => v.id === m[1]);
         if (idx >= 0) { openVenueProfile(idx, false); return; }
       }
+      if (/^#venue-(details|packages|menu|book|terms)$/i.test(location.hash) && !profileView.hidden) {
+        return;
+      }
       showListing(false);
     }
     addEventListener("popstate", syncFromHash);
 
     renderListing();
     syncFromHash();
+
+    // 3-Step Hinglish Party Booking Form inside Venue Profile
+    const VP_JASHN = [
+      { key: "Birthday Bash", mood: "Cake, balloons aur dhoom-dhamaka — bas apni birthday vibe chuno!", themes: ["Pastel Balloon Arch", "Neon & Glow", "Jungle / Kids Cartoon", "Bollywood Retro", "Surprise Cake Reveal"], services: ["Balloon & Theme Decor", "Custom Designer Cake", "DJ & Music", "Photographer & Reels", "Magic Show / Kids Games", "Anchor Host"] },
+      { key: "Kitty Gang", mood: "Tambola, mocktails aur non-stop gupshup — girls gang ke liye perfect!", themes: ["Desi Chai & Tambola", "Boho Floral Pink", "Bollywood Diva Night", "Royal Maharani", "Pajama & Mocktails"], services: ["Tambola & Mic Host", "Live Mocktail Bar", "Photo Booth & Reels", "Mehendi Corner", "Return Gifts", "DJ Music"] },
+      { key: "Anniversary / Couple", mood: "Romantic lights, soft music aur yaadgaar dinner — dil jeetne wala setup!", themes: ["Candlelight & Roses", "Fairy Lights & Polaroid", "Royal Gold & White", "Acoustic Sunset"], services: ["Candlelight Table Decor", "Acoustic Guitarist", "Couple Cake", "Candid Photography", "Bouquet & Surprise"] },
+      { key: "Roka / Sagai", mood: "Shagun ki mithai aur shahi swagat — parivar ke liye ekdum classy!", themes: ["Marigold & Genda", "Pastel Mogra & Brass", "Shahi Rajwadi", "Sufi Evening"], services: ["Floral Mandap / Backdrop", "Pandit Ji", "Dhol & Swagat", "Photographer & Video", "Live Chaat Counter", "Bridal MUA"] },
+      { key: "Family & Pooja", mood: "Ghar jaisa swaad, satvik safai aur sabhi buzurgon ka aaram!", themes: ["Traditional Haldi-Marigold", "Satvik Pure Veg Thali", "Subah-Shaam Bhajan"], services: ["100% Separate Pure Veg Setup", "Pandit Ji", "Floral Decor", "Family Photography", "Valet Assistance"] },
+      { key: "Office / Team Bash", mood: "Team bonding, awards aur stress-free office party!", themes: ["Corporate Mixer", "Awards & Karaoke", "Match Screening", "Farewell Fiesta"], services: ["Projector / LED Screen", "Cordless Mic & Sound", "Anchor / Emcee", "Mocktail Bar", "Team Photography"] }
+    ];
+    let vpJashn = VP_JASHN[0], vpTheme = vpJashn.themes[0], vpPkg = "Silver", vpGuests = 45, vpStep = 1;
+    const vpSvcs = new Set();
+
+    function showVpStep(n) {
+      vpStep = Math.max(1, Math.min(3, n));
+      document.querySelectorAll(".vp-step-pane").forEach(p => { p.hidden = Number(p.dataset.vstep) !== vpStep; });
+      document.querySelectorAll("[data-vgostep]").forEach(b => {
+        const s = Number(b.dataset.vgostep);
+        b.classList.toggle("is-on", s === vpStep);
+        b.classList.toggle("is-done", s < vpStep);
+      });
+      document.getElementById("vpStepBarFill").style.width = `${(vpStep / 3) * 100}%`;
+      document.getElementById("vpStepCounter").textContent = `Step ${vpStep} of 3`;
+      document.getElementById("vpStepPrev").hidden = vpStep === 1;
+      document.getElementById("vpStepNext").hidden = vpStep === 3;
+      document.getElementById("vpStepSubmit").hidden = vpStep !== 3;
+      document.getElementById("vpBookErr").hidden = true;
+    }
+
+    function renderVpForm() {
+      const v = VENUES[activeVenueIdx] || VENUES[0];
+      document.getElementById("vpJashnBar").innerHTML = VP_JASHN.map(j => `<button type="button" class="rest-book__jbtn" data-vjashn="${j.key}" aria-pressed="${j.key === vpJashn.key}">${j.key}</button>`).join("");
+      document.getElementById("vpJashnMood").textContent = vpJashn.mood;
+      document.getElementById("vpThemeChips").innerHTML = vpJashn.themes.map(t => `<button type="button" class="rest-book__chip" data-vtheme="${t}" aria-pressed="${t === vpTheme}">${t}</button>`).join("");
+      const pkgOpts = [...v.packages.map(p => ({ k: p.name, lbl: `${p.name} (${INR(p.price)}/p)` })), { k: "Custom", lbl: "Custom Menu" }];
+      if (!pkgOpts.some(p => p.k === vpPkg)) vpPkg = pkgOpts[1]?.k || pkgOpts[0].k;
+      document.getElementById("vpPkgChips").innerHTML = pkgOpts.map(p => `<button type="button" class="rest-book__chip" data-vbpkg="${p.k}" aria-pressed="${p.k === vpPkg}">${p.lbl}</button>`).join("");
+      document.getElementById("vpSvcChips").innerHTML = vpJashn.services.map(s => `<button type="button" class="rest-book__chip" data-vbsvc="${s}" aria-pressed="${vpSvcs.has(s)}">${vpSvcs.has(s) ? "✓ " : "+ "}${s}</button>`).join("");
+      document.getElementById("vpPrevJashn").textContent = vpJashn.key;
+      document.getElementById("vpPrevRest").textContent = v.name;
+      document.getElementById("vpPrevPkg").textContent = vpPkg;
+      document.getElementById("vpPrevGuests").textContent = String(vpGuests);
+      const dv = document.getElementById("vpBookDate").value;
+      document.getElementById("vpPrevDate").textContent = document.getElementById("vpBookFlex").checked ? "Flexible" : (dv || "—");
+      document.getElementById("vpPrevSvcs").textContent = vpTheme + (vpSvcs.size ? ` · ${[...vpSvcs].join(", ")}` : "");
+    }
+
+    function syncVenuePartyForm(v) {
+      document.getElementById("vpBookHeading").textContent = `${v.name} Mein Apni Party Plan Karo!`;
+      vpGuests = v.defaultGuests || 45;
+      const gEl = document.getElementById("vpBookGuests");
+      gEl.min = v.id === "grillista-restaurant" ? 4 : 15;
+      gEl.max = v.id === "grillista-restaurant" ? 40 : (v.capBucket === "small" ? 120 : 500);
+      gEl.value = vpGuests;
+      document.getElementById("vpBookGuestsVal").textContent = vpGuests;
+      document.getElementById("vpBookSuccess").hidden = true;
+      document.getElementById("vpPrevFoot").textContent = "PB · DRAFT";
+      showVpStep(1);
+      renderVpForm();
+    }
+
+    document.getElementById("vpPartyForm").addEventListener("click", e => {
+      const jb = e.target.closest("[data-vjashn]");
+      if (jb) { vpJashn = VP_JASHN.find(x => x.key === jb.dataset.vjashn) || VP_JASHN[0]; vpTheme = vpJashn.themes[0]; vpSvcs.clear(); renderVpForm(); return; }
+      const tb = e.target.closest("[data-vtheme]");
+      if (tb) { vpTheme = tb.dataset.vtheme; renderVpForm(); return; }
+      const pb = e.target.closest("[data-vbpkg]");
+      if (pb) { vpPkg = pb.dataset.vbpkg; renderVpForm(); return; }
+      const sb = e.target.closest("[data-vbsvc]");
+      if (sb) { const s = sb.dataset.vbsvc; vpSvcs.has(s) ? vpSvcs.delete(s) : vpSvcs.add(s); renderVpForm(); }
+    });
+    document.getElementById("vpBookGuests").addEventListener("input", e => { vpGuests = Number(e.target.value); document.getElementById("vpBookGuestsVal").textContent = vpGuests; renderVpForm(); });
+    document.getElementById("vpBookDate").addEventListener("change", renderVpForm);
+    document.getElementById("vpBookFlex").addEventListener("change", renderVpForm);
+    document.getElementById("vpStepNext").addEventListener("click", () => showVpStep(vpStep + 1));
+    document.getElementById("vpStepPrev").addEventListener("click", () => showVpStep(vpStep - 1));
+    document.querySelectorAll("[data-vgostep]").forEach(b => b.addEventListener("click", () => showVpStep(Number(b.dataset.vgostep))));
+    document.getElementById("vpPartyForm").addEventListener("submit", e => {
+      e.preventDefault();
+      const v = VENUES[activeVenueIdx] || VENUES[0];
+      const name = document.getElementById("vpBookName").value.trim();
+      const phone = document.getElementById("vpBookPhone").value.replace(/\D/g, "");
+      const err = document.getElementById("vpBookErr");
+      if (!name || phone.length !== 10) { err.textContent = "Please apna naam aur 10-digit WhatsApp number sahi daalein!"; err.hidden = false; return; }
+      err.hidden = true;
+      const notes = document.getElementById("vpBookNotes").value.trim();
+      const msg = `Namaste PartyBala! Mujhe ${v.name} (${v.area}) mein party book karni hai:\n• Jashn: ${vpJashn.key}\n• Theme: ${vpTheme}\n• Package: ${vpPkg}\n• Mehmaan: ~${vpGuests}\n• Date: ${document.getElementById("vpPrevDate").textContent}\n• Services: ${vpSvcs.size ? [...vpSvcs].join(", ") : "Venue + Food"}\n• Name: ${name} (+91 ${phone})${notes ? `\n• Notes: ${notes}` : ""}`;
+      document.getElementById("vpBookWaLink").href = `https://wa.me/918933073307?text=${encodeURIComponent(msg)}`;
+      document.getElementById("vpPrevFoot").textContent = "PB · READY";
+      document.getElementById("vpBookSuccess").hidden = false;
+    });
     }) ();
   </script>
   <script src="assets/nav-mobile.js"></script>

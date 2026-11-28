@@ -170,3 +170,83 @@ window.ZAYKA_DATA = {
     { id: "ds4", name: "Shahi Tukda Rabri", cat: "desserts", diet: "veg", price: 169, tag: "Royal", desc: "Ghee-toasted bread soaked in saffron rabri & pistachios" }
   ]
 };
+
+window.RESTAURANTS = {
+  zayka: window.ZAYKA_DATA,
+  grillista: {
+    ...window.ZAYKA_DATA,
+    id: "grillista-restaurant",
+    key: "grillista",
+    name: "Grillista",
+    shortName: "Grillista",
+    monogram: "GL",
+    tagline: "Smoky Grills, Chill Vibes — Barra Ka Sabse Jhakaas Party Adda!",
+    subTagline: "Live Grills, Sizzlers, Family Dining & Private Party Lounge · Powered by PartyBala",
+    area: "Barra, Kanpur",
+    address: "Ground Floor, HIG/03, near World Bank, Zone 17, C/01 Block, Barra, Kanpur, Uttar Pradesh 208027",
+    hours: "11:30 AM – 11:30 PM (Open All Days)",
+    rating: "4.8",
+    reviewsCount: "310+ Verified Diners",
+    capacity: "4 – 40 Mehmaan",
+    minGuests: 4,
+    maxGuests: 40,
+    defaultGuests: 20,
+    pureVeg: true,
+    diet: "100% Pure Veg Kitchen",
+    parking: "Easy Street & Valet Parking",
+    wifiName: "Grillista_Guest_5G",
+    heroImg: "https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=1200&q=80",
+    gallery: [
+      {
+        tab: "Grill Lounge",
+        title: "Grillista Main Dining Floor",
+        sub: "Warm modern seating, live grill platters & cozy family booths",
+        img: "https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=1000&q=80"
+      },
+      {
+        tab: "Party Zone",
+        title: "World Bank Road Private Party Zone",
+        sub: "15–30 Guests · Dedicated setup for Birthdays & Kitties",
+        img: "https://images.unsplash.com/photo-1694043325785-d841a964257f?auto=format&fit=crop&w=1000&q=80"
+      },
+      {
+        tab: "Live Grill",
+        title: "Live Sizzlers, Tandoor & Mocktails",
+        sub: "Fresh smoky platters & shakes served sizzling hot",
+        img: "https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&fit=crop&w=1000&q=80"
+      },
+      {
+        tab: "Kitty & Café",
+        title: "Chai, Coffee & Gupshup Corner",
+        sub: "4–15 Guests · Relaxed sofa tables for kitty games & treats",
+        img: "https://images.unsplash.com/photo-1767114915989-c6ab3c8fc42e?auto=format&fit=crop&w=1000&q=80"
+      }
+    ],
+    spaces: [
+      { name: "Grillista Main Dining Hall", kind: "Restaurant Floor", cap: "28 Seating · 40 Floating", pct: 95 },
+      { name: "Grillista Private Party Zone", kind: "Indoor AC · Private", cap: "15 Seating · 25 Floating", pct: 68 },
+      { name: "World Bank Café Corner", kind: "Semi-Private", cap: "4 Seating · 12 Floating", pct: 35 }
+    ],
+    highlights: [
+      "100% Pure Veg Grill Kitchen — family & pooja parties ke liye bilkul safe",
+      "Prime Barra address — Ground Floor, HIG/03, near World Bank, Zone 17, C/01 Block",
+      "₹0 Hall Rental jab minimum 10+ plates book hon",
+      "Free Birthday Cake Table + Balloon Backdrop Setup ready"
+    ],
+    packages: window.ZAYKA_DATA.packages.map((p, idx) => ({
+      ...p,
+      guests: ["4 – 15 Mehmaan", "15 – 30 Mehmaan", "25 – 40 Mehmaan"][idx] || p.guests,
+      items: p.items.map(it =>
+        it.replace("Chicken Tikka option", "Hara Bhara Kebab")
+          .replace("Hyderabadi Dum Biryani", "Subz Dum Biryani")
+      )
+    })),
+    menu: window.ZAYKA_DATA.menu.filter(m => m.diet === "veg")
+  }
+};
+
+(function () {
+  const vKey = new URLSearchParams(location.search).get("v") || "zayka";
+  window.ZAYKA_DATA = window.RESTAURANTS[vKey] || window.RESTAURANTS.zayka;
+  window.ZAYKA_DATA.key = window.RESTAURANTS[vKey] ? vKey : "zayka";
+})();
