@@ -201,7 +201,7 @@
     }
     if (venueSpacesGrid) {
       venueSpacesGrid.innerHTML = VENUE_SPACES.map(s =>
-        `<button type="button" class="chip-pick" data-vspace="${s}" aria-pressed="${selectedVenueSpaces.has(s)}">${selectedVenueSpaces.has(s) ? "✓ " : ""}${s}</button>`
+        `<button type="button" class="chip-pick" data-vspace="${s}" aria-pressed="${selectedVenueSpaces.has(s)}">${s}</button>`
       ).join("");
     }
     if (vendorCatGrid) {
@@ -212,7 +212,7 @@
     if (vendorSkillsGrid) {
       const skills = VENDOR_SKILLS[selectedVendorCat] || [];
       vendorSkillsGrid.innerHTML = skills.map(sk =>
-        `<button type="button" class="chip-pick" data-vskill="${sk}" aria-pressed="${selectedVendorSkills.has(sk)}">${selectedVendorSkills.has(sk) ? "✓ " : ""}${sk}</button>`
+        `<button type="button" class="chip-pick" data-vskill="${sk}" aria-pressed="${selectedVendorSkills.has(sk)}">${sk}</button>`
       ).join("");
     }
   }
@@ -223,7 +223,7 @@
     const tagline = bTaglineEl.value.trim() || CREATIVE_TAGLINES.venue[0];
     const customImg = bPhotoUrlEl.value.trim();
 
-    pvArea.textContent = `📍 ${area}, Kanpur · ${bExpEl.value || "5+ yrs"} Exp`;
+    pvArea.textContent = `${area}, Kanpur · ${bExpEl.value || "5+ yrs"} Exp`;
     pvTitle.textContent = biz;
     pvQuote.textContent = `“${tagline}”`;
 

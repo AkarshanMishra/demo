@@ -1,0 +1,386 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Table QR Menu — Zayka Courtyard Restaurant &amp; Café | PartyBala</title>
+  <meta name="description" content="Scan-and-order digital table menu for Zayka Courtyard Restaurant & Café, Swaroop Nagar, Kanpur — live ₹ prices, Veg filter & PartyBala party packages.">
+  <meta name="theme-color" content="#122646">
+  <link rel="icon" type="image/png" href="../assets/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hind:wght@400;500;600;700&family=Rozha+One&family=Teko:wght@500;600;700&family=Yatra+One&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="restaurant.css">
+</head>
+<body class="qr-app">
+  <div class="qr-topribbon" aria-hidden="true"></div>
+
+  <!-- ============ MOBILE-FIRST TABLE QR HEADER ============ -->
+  <header class="qr-header">
+    <div class="qr-header__bar">
+      <div class="qr-brand">
+        <span class="qr-brand__crest">ZC</span>
+        <div>
+          <span class="qr-brand__pill">Table QR Digital Menu · Powered by PartyBala</span>
+          <h1>Zayka Courtyard Restaurant &amp; Café</h1>
+          <p>Swaroop Nagar, Kanpur · Open 11:30 AM – 11:30 PM · ★ 4.8</p>
+        </div>
+      </div>
+
+      <label class="qr-tablepick">
+        <span>Table No:</span>
+        <select id="qrTableSelect" aria-label="Select your table number">
+          <option value="T-01">T-01</option>
+          <option value="T-02">T-02</option>
+          <option value="T-03">T-03</option>
+          <option value="T-04" selected>T-04</option>
+          <option value="T-05">T-05</option>
+          <option value="T-06">T-06</option>
+          <option value="T-07">T-07</option>
+          <option value="T-08">T-08</option>
+          <option value="Courtyard-01">Courtyard-01</option>
+          <option value="Mehfil-Hall">Mehfil Hall</option>
+        </select>
+      </label>
+    </div>
+
+    <div class="qr-dialogue">
+      <strong>“Pet Pooja Bhi Royal, Gupshup Bhi Non-Stop!”</strong>
+      <span>Waiter ko bulane ki tension chhodo — bas pasand ki dish chuno, thali bharo aur seedha table order bhejo!</span>
+    </div>
+
+    <div class="qr-tabs" role="tablist" aria-label="QR Menu sections">
+      <button type="button" data-qtab="packages" aria-pressed="true">
+        <span>PartyBala Deals ★</span>
+        <small>Standard · Silver · Gold — Bachat Hi Bachat!</small>
+      </button>
+      <button type="button" data-qtab="menu" aria-pressed="false">
+        <span>Aaj Ka Table Menu</span>
+        <small>Garma-garam Pet Pooja · Live ₹ Rates</small>
+      </button>
+      <button type="button" data-qtab="info" aria-pressed="false">
+        <span>Adda &amp; Wi-Fi Scene</span>
+        <small>Timings, Parking &amp; Free Wi-Fi</small>
+      </button>
+    </div>
+  </header>
+
+  <main class="qr-wrap">
+    <!-- TAB 1 (FIRST): PARTYiBALA PACKAGES (STANDARD / SILVER / GOLD) -->
+    <section id="qPanelPackages" aria-label="PartyBala party packages">
+      <div class="qr-moodbar" style="background:var(--pb-navy);color:#fff;border-color:var(--pb-yellow)">
+        <div>
+          <strong style="color:var(--pb-yellow)">Khana Pasand Aaya? Agli Party Yahin Jamayein!</strong>
+          <span style="color:rgba(255,253,247,.9)">PartyBala ke saath book karne par ₹0 Hall Rent + Free Balloon Decor + Flat ₹150–₹350/plate bachat!</span>
+        </div>
+        <div class="rest-est" style="min-width:230px;padding:10px 14px">
+          <label for="qGuestRange">Mehmaan: <b><span id="qGuestVal">45</span> Guests</b></label>
+          <input id="qGuestRange" type="range" min="15" max="120" step="5" value="45">
+        </div>
+      </div>
+
+      <div class="rest-guarantees" style="margin-bottom:22px">
+        <span>✓ ₹0 Hall Rental</span>
+        <span>✓ ₹0 Cake Cutting</span>
+        <span>✓ Free Balloon Decor</span>
+        <span>✓ 100% Date Shift</span>
+      </div>
+
+      <div class="rest-pkggrid" id="qPkgGrid" style="grid-template-columns:repeat(auto-fit,minmax(240px,1fr))"></div>
+
+      <div class="qr-moodbar" style="margin-top:20px;background:var(--white)">
+        <div>
+          <strong>Abhi Table Par Khaana Order Karna Hai?</strong>
+          <span>Garma-garam dishes aur kulhad chai aapka intezaar kar rahi hain!</span>
+        </div>
+        <button type="button" class="btn btn--rani btn--sm" data-qtab-jump="menu">Aaj Ka Menu Kholo →</button>
+      </div>
+    </section>
+
+    <!-- TAB 2: FULL MENU -->
+    <section id="qPanelMenu" hidden aria-label="Digital table menu">
+      <div class="qr-moodbar">
+        <div>
+          <strong>Bhookh Lagi Hai? Chalo Shuru Karein!</strong>
+          <span>Garma-garam tandoor se kulhad chai tak — har dish ka live ₹ rate yahin hai.</span>
+        </div>
+        <span style="background:var(--haldi);border:2px solid var(--kattha);padding:4px 12px;border-radius:999px;font-weight:700">₹0 Extra Service Drama</span>
+      </div>
+
+      <div class="rest-menu__controls" style="margin-top:4px">
+        <label class="rest-search" style="background:var(--white)">
+          <span aria-hidden="true">⌕</span>
+          <input id="qSearch" type="search" placeholder="Kya khaane ka mood hai? (Paneer, Chai, Biryani)..." aria-label="Search table menu">
+        </label>
+        <div class="rest-diet" role="group" aria-label="Veg or Non-Veg filter">
+          <button type="button" class="rest-pill" data-qdiet="all" aria-pressed="true">Sabhi</button>
+          <button type="button" class="rest-pill" data-qdiet="veg" aria-pressed="false">Pure Veg</button>
+          <button type="button" class="rest-pill" data-qdiet="nonveg" aria-pressed="false">Non-Veg</button>
+        </div>
+      </div>
+
+      <div class="rest-cats" id="qCats"></div>
+      <div class="rest-dishgrid" id="qGrid" style="grid-template-columns:repeat(auto-fill,minmax(250px,1fr))"></div>
+    </section>
+
+    <!-- TAB 2: PARTYiBALA PACKAGES MOVED TO TAB 1 ABOVE -->
+
+    <!-- TAB 3: RESTAURANT PROFILE & INFO -->
+    <section id="qPanelInfo" hidden aria-label="Restaurant details and Wi-Fi">
+      <div class="rest-brandbox">
+        <span class="rest-kicker">Zayka Courtyard × PartyBala</span>
+        <h2 class="rest-h2" style="font-size:32px">Swaroop Nagar Ka Apna Party Adda</h2>
+        <p><strong>Hinglish Tagline:</strong> “Pet Pooja Bhi Royal, Gupshup Bhi Non-Stop!”</p>
+        <p><strong>Address:</strong> 7/112 Swaroop Nagar Main Road (Near Motijheel), Kanpur 208002</p>
+        <p><strong>Timings:</strong> 11:30 AM – 11:30 PM (Open All Days)</p>
+        <p><strong>Guest Wi-Fi:</strong> <code>Zayka_Guest_5G</code> · <strong>Parking:</strong> Free Valet (30 Cars)</p>
+        <ul class="rest-facts" id="qFacts"></ul>
+        <div style="margin-top:20px;display:flex;flex-wrap:wrap;gap:10px">
+          <a class="btn btn--rani btn--sm" href="index.html">Poora Restaurant Profile Dekho →</a>
+          <a class="btn btn--haldi btn--sm" href="../venue.html">Sabhi Kanpur Thikane (6) ↗</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- RESTAURANT RATING WIDGET -->
+    <section class="qr-ratebox" aria-label="Rate Zayka Courtyard">
+      <span class="rest-kicker">Aapka Feedback = Humara Swaad</span>
+      <h3>Aaj Ka Khana &amp; Service Kaisi Lagi?</h3>
+      <p>Zayka Courtyard ko rate karein — bas ek tap mein!</p>
+      <div class="qr-stars" id="qrStars" role="radiogroup" aria-label="Star rating">
+        <button type="button" data-star="1" aria-label="1 star">★</button>
+        <button type="button" data-star="2" aria-label="2 stars">★</button>
+        <button type="button" data-star="3" aria-label="3 stars">★</button>
+        <button type="button" data-star="4" aria-label="4 stars">★</button>
+        <button type="button" data-star="5" aria-label="5 stars">★</button>
+      </div>
+      <div class="qr-rate__msg" id="qrRateMsg">Star par tap karke apna mood batayein!</div>
+      <input class="qr-rate__note" id="qrRateNote" type="text" placeholder="Koi special tareef ya suggestion? (optional)">
+      <button type="button" class="btn btn--rani btn--sm" id="qrRateSubmit">Rating Submit Karo ★</button>
+    </section>
+
+    <!-- PARTYiBALA PROMOTION + LOGO + NEXT PARTY / JASHN -->
+    <section class="qr-pbpromo" aria-label="Plan your next celebration with PartyBala">
+      <div class="qr-pbpromo__head">
+        <div class="qr-pbpromo__logo">
+          <img src="../assets/partybala-logo-128.webp" srcset="../assets/partybala-logo-128.webp 1x, ../assets/partybala-logo-256.webp 2x" alt="PartyBala Logo" width="56" height="56">
+        </div>
+        <div>
+          <span>Powered By PartyBala · Kanpur</span>
+          <h3>Agli Party Ka Scene Set Hai?</h3>
+        </div>
+      </div>
+      <p class="qr-pbpromo__sub">Sirf restaurant nahi — Shaadi, Birthday, Kitty Party, Pooja ya Office Bash, koi bhi jashn ho, PartyBala ke 6+ Venues aur 24+ Party Crew ek click mein taiyaar hain!</p>
+      <div class="qr-jashnchips" aria-label="Explore other PartyBala celebrations">
+        <a href="../shaadi/index.html">Shaadi Adda ↗</a>
+        <a href="../birthday/index.html">Birthday Bash ↗</a>
+        <a href="../kitty/index.html">Kitty Gang ↗</a>
+        <a href="../family/index.html">Parivar &amp; Pooja ↗</a>
+        <a href="../corporate/index.html">Office Bash ↗</a>
+        <a href="../venue.html">Sabhi Thikane ↗</a>
+        <a href="../vendors/index.html">Party Crew ↗</a>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:10px">
+        <a class="btn btn--haldi btn--sm" href="../index.html#brief">Agla Jashn Plan Karo! →</a>
+        <a class="btn btn--line btn--sm" href="https://wa.me/918933073307?text=Hi%20PartyBala!%20Main%20apna%20next%20event%20plan%20karna%20chahta%20hoon." target="_blank" rel="noopener">WhatsApp Pe Deal Lo ↗</a>
+      </div>
+    </section>
+
+    <div class="qr-foot">
+      <strong>Dil Se Kanpur, Dil Se Pet-Pooja!</strong>
+      <p>Zayka Courtyard Restaurant &amp; Café · PartyBala — Har Party Ekdum Jhakaas!</p>
+      <a class="btn btn--haldi btn--sm" href="index.html">Open Restaurant Website →</a>
+    </div>
+  </main>
+
+  <!-- Sticky Table Order Tray -->
+  <div class="rest-tray" id="qTray" hidden>
+    <div class="rest-tray__info">
+      <strong id="qTrayTitle">Table T-04 · 0 items</strong>
+      <span id="qTraySub">Add dishes to build your table order</span>
+    </div>
+    <a class="btn btn--haldi btn--sm" id="qTrayWa" href="#" target="_blank" rel="noopener">Send Table Order →</a>
+  </div>
+
+  <script src="data.js"></script>
+  <script>
+    (function () {
+      const D = window.ZAYKA_DATA;
+      const INR = n => "₹" + Math.round(n).toLocaleString("en-IN");
+      let activeCat = "all";
+      let activeDiet = "all";
+      const cart = new Map();
+
+      // Read ?table=T-05 if scanned from specific table tent
+      const params = new URLSearchParams(location.search);
+      const tableSel = document.getElementById("qrTableSelect");
+      if (params.get("table")) {
+        const tVal = params.get("table");
+        if (![...tableSel.options].some(o => o.value === tVal)) {
+          const opt = document.createElement("option");
+          opt.value = tVal; opt.textContent = tVal;
+          tableSel.appendChild(opt);
+        }
+        tableSel.value = tVal;
+      }
+
+      // Tabs
+      function switchQTab(t) {
+        document.querySelectorAll("[data-qtab]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.qtab === t)));
+        document.getElementById("qPanelMenu").hidden = t !== "menu";
+        document.getElementById("qPanelPackages").hidden = t !== "packages";
+        document.getElementById("qPanelInfo").hidden = t !== "info";
+      }
+      document.querySelectorAll("[data-qtab]").forEach(btn => {
+        btn.addEventListener("click", () => switchQTab(btn.dataset.qtab));
+      });
+      document.querySelectorAll("[data-qtab-jump]").forEach(btn => {
+        btn.addEventListener("click", () => { switchQTab(btn.dataset.qtabJump); window.scrollTo({ top: 0, behavior: "smooth" }); });
+      });
+
+      // Render Info Facts
+      document.getElementById("qFacts").innerHTML = D.highlights.map(h => `<li>${h}</li>`).join("");
+
+      // Render Packages with live guest estimator
+      let qGuests = 45;
+      function renderQPackages() {
+        document.getElementById("qPkgGrid").innerHTML = D.packages.map(p => {
+          const savePerPlate = p.oldPrice - p.price;
+          const total = INR(p.price * qGuests);
+          const totalSaved = INR(savePerPlate * qGuests);
+          const msg = `Namaste PartyBala! Main abhi ${D.name} (Table ${tableSel.value}) par baitha hoon aur "${p.name}" (${p.tier} · ${INR(p.price)}/plate) for ~${qGuests} guests (${total} · Saving ${totalSaved}) book karna chahta hoon!`;
+          return `<article class="rest-pkg rest-pkg--${p.tier.toLowerCase()}">
+            <span class="rest-pkg__ribbon">${p.ribbon}</span>
+            <span class="rest-pkg__tier">${p.badge}</span>
+            <h3>${p.name}</h3>
+            <p class="rest-pkg__hinglish">“${p.hinglish}”</p>
+            <p class="rest-pkg__subline">${p.subLine} · <b>${p.guests}</b></p>
+            <div class="rest-pkg__pricebox">
+              <div>
+                <span class="rest-pkg__old">${INR(p.oldPrice)}</span>
+                <span class="rest-pkg__save">Save ${INR(savePerPlate)}/plate</span>
+              </div>
+              <div class="rest-pkg__price" style="margin-top:4px">${INR(p.price)} <small>/ plate*</small></div>
+              <div class="rest-pkg__est">${qGuests} mehmaan ≈ <b>${total}*</b> · Bachat: <b style="color:#1E7E34">${totalSaved}</b></div>
+            </div>
+            <div class="rest-pkg__freebie">${p.freebie}</div>
+            <div class="rest-pkg__details">
+              <summary role="button" tabindex="0" onclick="this.parentElement.classList.toggle('is-open');this.textContent=this.parentElement.classList.contains('is-open')?'Chhupao ▲':'Kya-Kya Milega? ▾'">Kya-Kya Milega? ▾</summary>
+              <ul>${p.items.map(it => `<li>${it}</li>`).join("")}</ul>
+            </div>
+            <a class="btn ${p.feat ? "btn--rani" : "btn--kattha"}" href="https://wa.me/${D.whatsapp}?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener">${p.ctaText}</a>
+          </article>`;
+        }).join("");
+      }
+      const qGRange = document.getElementById("qGuestRange");
+      const qGVal = document.getElementById("qGuestVal");
+      qGRange.addEventListener("input", () => {
+        qGuests = Number(qGRange.value);
+        qGVal.textContent = qGuests;
+        renderQPackages();
+      });
+      renderQPackages();
+
+      // Render Menu
+      const catsEl = document.getElementById("qCats");
+      const gridEl = document.getElementById("qGrid");
+      const searchEl = document.getElementById("qSearch");
+
+      function renderMenu() {
+        const q = searchEl.value.trim().toLowerCase();
+        const list = D.menu.filter(m =>
+          (activeCat === "all" || m.cat === activeCat) &&
+          (activeDiet === "all" || m.diet === activeDiet) &&
+          (`${m.name} ${m.desc} ${m.tag}`.toLowerCase().includes(q))
+        );
+        catsEl.innerHTML = D.categories.map(c => `<button type="button" data-qcat="${c.key}" aria-pressed="${c.key === activeCat}">${c.label}</button>`).join("");
+        gridEl.innerHTML = list.map(m => {
+          const qty = cart.get(m.id) || 0;
+          return `<article class="rest-dish ${qty ? "is-in" : ""}">
+            <div class="rest-dish__top">
+              <span class="rest-vegdot ${m.diet === "nonveg" ? "is-nonveg" : ""}" aria-label="${m.diet === "nonveg" ? "Non-Veg" : "Veg"}"></span>
+              <span class="rest-dish__tag">${m.tag}</span>
+            </div>
+            <h3>${m.name}</h3>
+            <p>${m.desc}</p>
+            <div class="rest-dish__foot">
+              <span class="rest-dish__price">${INR(m.price)}</span>
+              ${qty ? `<div class="rest-qty"><button type="button" data-qdec="${m.id}">−</button><span>${qty}</span><button type="button" data-qinc="${m.id}">+</button></div>`
+                    : `<button type="button" class="rest-addbtn" data-qinc="${m.id}">+ Add</button>`}
+            </div>
+          </article>`;
+        }).join("") || `<p>Koi dish nahi mili.</p>`;
+      }
+
+      function syncTray() {
+        let count = 0, total = 0;
+        const lines = [];
+        D.menu.forEach(m => {
+          const q = cart.get(m.id) || 0;
+          if (q > 0) {
+            count += q;
+            total += q * m.price;
+            lines.push(`${q}x ${m.name} (${INR(q * m.price)})`);
+          }
+        });
+        const tray = document.getElementById("qTray");
+        tray.hidden = count === 0;
+        if (count > 0) {
+          const tbl = tableSel.value;
+          document.getElementById("qTrayTitle").textContent = `Table ${tbl} · ${count} ${count === 1 ? "item" : "items"} · ${INR(total)}`;
+          document.getElementById("qTraySub").textContent = lines.slice(0, 2).join(", ") + (lines.length > 2 ? ` +${lines.length - 2} more` : "");
+          const msg = `Order for ${D.name} (Table ${tbl}):\n• ${lines.join("\n• ")}\nTotal: ${INR(total)}`;
+          document.getElementById("qTrayWa").href = `https://wa.me/${D.whatsapp}?text=${encodeURIComponent(msg)}`;
+        }
+      }
+
+      document.addEventListener("click", e => {
+        const c = e.target.closest("[data-qcat]");
+        if (c) { activeCat = c.dataset.qcat; renderMenu(); return; }
+        const d = e.target.closest("[data-qdiet]");
+        if (d) {
+          activeDiet = d.dataset.qdiet;
+          document.querySelectorAll("[data-qdiet]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.qdiet === activeDiet)));
+          renderMenu();
+          return;
+        }
+        const inc = e.target.closest("[data-qinc]");
+        if (inc) { const id = inc.dataset.qinc; cart.set(id, (cart.get(id) || 0) + 1); renderMenu(); syncTray(); return; }
+        const dec = e.target.closest("[data-qdec]");
+        if (dec) { const id = dec.dataset.qdec; const q = (cart.get(id) || 0) - 1; q > 0 ? cart.set(id, q) : cart.delete(id); renderMenu(); syncTray(); }
+      });
+      tableSel.addEventListener("change", syncTray);
+      searchEl.addEventListener("input", renderMenu);
+      renderMenu();
+
+      // Restaurant Diner Rating Widget
+      let selectedStar = 0;
+      const starMsgs = {
+        1: "1★ — Arre! Batao kya kami reh gayi, hum turant sudharenge!",
+        2: "2★ — Theek tha, par hum aur behtar kar sakte hain!",
+        3: "3★ — Badhiya! Agli baar 5★ wala swaad denge!",
+        4: "4★ — Waah! Dil khush ho gaya aapka feedback sunke!",
+        5: "5★ — Ekdum Mast Jhakaas! Shukriya ji ♥"
+      };
+      const starBtns = [...document.querySelectorAll("#qrStars button")];
+      const rateMsgEl = document.getElementById("qrRateMsg");
+      starBtns.forEach(b => {
+        b.addEventListener("click", () => {
+          selectedStar = Number(b.dataset.star);
+          starBtns.forEach(x => x.classList.toggle("is-on", Number(x.dataset.star) <= selectedStar));
+          rateMsgEl.textContent = starMsgs[selectedStar];
+        });
+      });
+      document.getElementById("qrRateSubmit").addEventListener("click", () => {
+        if (!selectedStar) {
+          rateMsgEl.textContent = "Pehle upar ek ★ star select karein!";
+          return;
+        }
+        const note = document.getElementById("qrRateNote").value.trim();
+        rateMsgEl.textContent = `Shukriya! Table ${tableSel.value} se ${selectedStar}★ rating save ho gayi${note ? ` (“${note}”)` : ""}!`;
+        document.getElementById("qrRateSubmit").textContent = "Rating Received ✓";
+      });
+    })();
+  </script>
+</body>
+</html>

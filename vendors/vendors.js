@@ -9,14 +9,14 @@
   const INR = n => "₹" + Number(n).toLocaleString("en-IN");
 
   const CATEGORIES = [
-    { id: "dj", name: "DJ, Sound & LED", icon: "🎧", img: "img/dj.webp", desc: "JBL Line Array, LED walls, Sufi & club DJs, CO2 cold pyro", from: "₹9,500" },
-    { id: "caterers", name: "Caterers & Halwai", icon: "🍽️", img: "img/caterers.webp", desc: "Awadhi feasts, shudh shakahari halwai & live chaat counters", from: "₹480/plate" },
-    { id: "pandit", name: "Pandit Ji & Rituals", icon: "🪔", img: "img/pandit.webp", desc: "Vaidik vivah, Griha Pravesh, Satyanarayan katha & full samagri", from: "₹2,500" },
-    { id: "decor", name: "Decor & Florists", icon: "🌸", img: "img/decor.webp", desc: "Marigold mandap, balloon arches, neon backdrops & jhoolas", from: "₹4,500" },
-    { id: "photo", name: "Photo & Reels Crew", icon: "📸", img: "img/photo.webp", desc: "Candid photography, 4K cinema film, drone & 360° spin booth", from: "₹7,500" },
-    { id: "makeup", name: "Mehendi & Bridal MUA", icon: "💅", img: "img/makeup.webp", desc: "Organic Sojat bridal henna, airbrush MUA & kitty makeover bar", from: "₹1,800" },
-    { id: "band", name: "Band, Dhol & Baraat", icon: "🥁", img: "img/band.webp", desc: "21-piece brass band, vintage baggi, Punjabi dhol & shehnai", from: "₹5,500" },
-    { id: "entertainment", name: "Tent, Anchors & Fun", icon: "🎪", img: "img/entertainment.webp", desc: "Hinglish MCs, magicians, AC German hanger tent & silent DG", from: "₹4,000" }
+    { id: "dj", name: "DJ, Sound & LED", img: "img/dj.webp", desc: "JBL Line Array, LED walls, Sufi & club DJs, CO2 cold pyro", from: "₹9,500" },
+    { id: "caterers", name: "Caterers & Halwai", img: "img/caterers.webp", desc: "Awadhi feasts, shudh shakahari halwai & live chaat counters", from: "₹480/plate" },
+    { id: "pandit", name: "Pandit Ji & Rituals", img: "img/pandit.webp", desc: "Vaidik vivah, Griha Pravesh, Satyanarayan katha & full samagri", from: "₹2,500" },
+    { id: "decor", name: "Decor & Florists", img: "img/decor.webp", desc: "Marigold mandap, balloon arches, neon backdrops & jhoolas", from: "₹4,500" },
+    { id: "photo", name: "Photo & Reels Crew", img: "img/photo.webp", desc: "Candid photography, 4K cinema film, drone & 360° spin booth", from: "₹7,500" },
+    { id: "makeup", name: "Mehendi & Bridal MUA", img: "img/makeup.webp", desc: "Organic Sojat bridal henna, airbrush MUA & kitty makeover bar", from: "₹1,800" },
+    { id: "band", name: "Band, Dhol & Baraat", img: "img/band.webp", desc: "21-piece brass band, vintage baggi, Punjabi dhol & shehnai", from: "₹5,500" },
+    { id: "entertainment", name: "Tent, Anchors & Fun", img: "img/entertainment.webp", desc: "Hinglish MCs, magicians, AC German hanger tent & silent DG", from: "₹4,000" }
   ];
 
   // Category-level rich deliverables & T&C builders so every single one of the 24 vendors has a full, deep profile
@@ -869,7 +869,6 @@
           <button type="button" class="cat-tile ${activeCat === c.id ? "is-active" : ""}" data-cat="${c.id}">
             <div class="cat-tile__img">
               <img src="${c.img}" alt="${c.name} Kanpur" loading="lazy">
-              <span class="cat-tile__cnt cat-tile__cnt--icon" aria-hidden="true">${c.icon}</span>
               <span class="cat-tile__cnt">${cnt} Crews</span>
             </div>
             <div class="cat-tile__body">
@@ -940,13 +939,13 @@
           <div class="v-card__media">
             <img src="${v.heroImg}" alt="${v.name} — ${v.catLabel}" loading="lazy">
             <span class="v-card__cat">${v.catLabel}</span>
-            <span class="v-card__rating">★ ${v.rating} · ${v.bookings}</span>
+            <span class="v-card__rating">${v.rating}/5 · ${v.bookings}</span>
             <span class="v-card__vibe">${v.vibeBadge}</span>
           </div>
           <div class="v-card__body">
             <div class="v-card__meta">
-              <span>📍 ${v.area}, Kanpur · ${v.exp}</span>
-              <span class="v-card__verified">✓ Verified</span>
+              <span>${v.area}, Kanpur · ${v.exp}</span>
+              <span class="v-card__verified">Verified</span>
             </div>
             <h3>${v.name}</h3>
             <p class="v-card__quote">${v.taglineQuote}</p>
@@ -960,7 +959,7 @@
             <div class="v-card__foot">
               <span class="btn btn--rani btn--sm">Poora Profile Dekho →</span>
               <button type="button" class="btn ${picked ? "btn--haldi" : "btn--peacock"} btn--sm js-toggle" data-id="${v.id}">
-                ${picked ? "Squad ✓" : "+ Squad"}
+                ${picked ? "Squad Added" : "+ Squad"}
               </button>
             </div>
           </div>
@@ -1063,7 +1062,7 @@
     const btn = document.getElementById("vnHeroSquadBtn");
     if (!btn || !v) return;
     const inSq = squad.has(v.id);
-    btn.textContent = inSq ? "✓ Squad Mein Added (View Below)" : "+ Squad Mein Jodo";
+    btn.textContent = inSq ? "Squad Mein Added (View Below)" : "+ Squad Mein Jodo";
     btn.className = `btn ${inSq ? "btn--haldi" : "btn--peacock"}`;
   }
 
@@ -1085,7 +1084,7 @@
     document.getElementById("vnHeroSub").textContent = v.tagline;
     document.getElementById("vnHeroImg").src = v.heroImg;
     document.getElementById("vnHeroImg").alt = v.name;
-    document.getElementById("vnHeroSeal").innerHTML = `★ ${v.rating}<br>${v.bookings}<br>Events`;
+    document.getElementById("vnHeroSeal").innerHTML = `${v.rating}/5<br>${v.bookings}<br>Events`;
     document.getElementById("vnHeroPrice").textContent = INR(v.minPrice);
     document.getElementById("vnHeroUnit").textContent = `${v.unit} · Zero Commission`;
     document.getElementById("vnHeroBadges").innerHTML = [
@@ -1127,7 +1126,7 @@
     document.getElementById("vnHighlights").innerHTML = v.highlights.map(h => `<li>${h}</li>`).join("");
     document.getElementById("vnFacts").innerHTML = v.facts.map(([k, val]) => `<div><dt>${k}</dt><dd>${val}</dd></div>`).join("");
     document.getElementById("vnOccasions").innerHTML = v.events.map(o => `<li>${o}</li>`).join("");
-    document.getElementById("vnGuarantees").innerHTML = v.guarantees.map(a => `<li>✓ ${a}</li>`).join("");
+    document.getElementById("vnGuarantees").innerHTML = v.guarantees.map(a => `<li>${a}</li>`).join("");
     switchDetailTab("crew");
 
     // Packages & Smart Estimator
@@ -1218,10 +1217,10 @@
       const picked = delivPicks.has(d.title);
       return `
         <article class="vn-dcard ${picked ? "is-picked" : ""}">
-          <div class="vn-dcard__top"><span>✦ ${d.group}</span><span>Verified</span></div>
+          <div class="vn-dcard__top"><span>${d.group}</span><span>Verified</span></div>
           <h4>${d.title}</h4>
           <p>${d.desc}</p>
-          <button type="button" data-deliv="${d.title}">${picked ? "✓ Shortlisted" : "+ Quote Mein Daalo"}</button>
+          <button type="button" data-deliv="${d.title}">${picked ? "Shortlisted" : "+ Quote Mein Daalo"}</button>
         </article>`;
     }).join("");
 

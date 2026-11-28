@@ -87,9 +87,23 @@
     }
   });
 
+  function syncScrollNav() {
+    if (links.classList.contains("is-open")) {
+      nav.classList.add("is-solid");
+      return;
+    }
+    const hero = document.querySelector(".hero, .legal-hero, .vp-hero, .vn-hero");
+    const threshold = hero ? Math.max(48, Math.min(hero.offsetHeight - 110, 180)) : 48;
+    nav.classList.toggle("is-solid", window.scrollY > threshold);
+  }
+
+  window.addEventListener("scroll", syncScrollNav, { passive: true });
+  syncScrollNav();
+
   window.addEventListener("resize", () => {
     if (window.innerWidth > 1080 && links.classList.contains("is-open")) {
       setDrawer(false);
     }
+    syncScrollNav();
   });
 })();

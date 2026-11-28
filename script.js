@@ -50,7 +50,7 @@
     nav.classList.toggle("is-solid", scrollY > 30);
     const b = brief.getBoundingClientRect();
     const inBrief = b.top < innerHeight * 0.6 && b.bottom > innerHeight * 0.3;
-    dock.classList.toggle("is-on", scrollY > hero.offsetHeight * 0.6 && !inBrief);
+    if (dock) dock.classList.toggle("is-on", scrollY > hero.offsetHeight * 0.6 && !inBrief);
   }
   requestAnimationFrame(() => hero.classList.add("is-in"));
 
