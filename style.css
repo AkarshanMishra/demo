@@ -565,7 +565,16 @@ input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;bac
 .vp-crumbbar__jumps a:hover,.vp-crumbbar__jumps a.is-active{background:#FFD000;color:#122646;border-color:#FFD000;transform:translateY(-1px)}
 .vp-crumbbar__jumps a[href="#venue-terms"]{background:rgba(0,184,169,.24);border-color:#00B8A9;color:#9CF6ED}
 .vp-crumbbar__jumps a[href="#venue-terms"]:hover{background:#00B8A9;color:#fff;border-color:#00B8A9}
-@media (max-width:1024px){.vp-crumbbar__inner{flex-wrap:wrap}.vp-crumbbar__name{flex:1 1 auto}.vp-crumbbar__jumps{width:100%;justify-content:flex-start;overflow-x:auto}}
+@media (max-width:1024px){.vp-crumbbar__inner{flex-wrap:wrap;gap:8px}.vp-crumbbar__name{flex:1 1 auto}.vp-crumbbar__jumps{width:100%;justify-content:flex-start;flex-wrap:wrap;overflow:visible}}
+@media (max-width:720px){
+  .vp-crumbbar{padding:10px 0 24px}
+  .vp-crumbbar__inner{gap:8px}
+  .vp-back-btn{padding:5px 11px 4px;font-size:12px}
+  .vp-crumbbar__type{display:none}
+  .vp-crumbbar__name strong{font-size:17px;white-space:normal;line-height:1.15}
+  .vp-crumbbar__jumps{gap:6px}
+  .vp-crumbbar__jumps a{font-size:11.5px;padding:4px 10px 3px}
+}
 
 /* Detail Tabs inside Info Card */
 .vp-dtabs{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 10px;border-bottom:2px solid var(--kattha);padding-bottom:12px}
@@ -846,4 +855,18 @@ input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;bac
 .rest-book__phone input{border:0;background:transparent;padding:10px 12px;width:100%;font:inherit;outline:none}
 .rest-book__err{color:#B71C1C;font-size:13px;font-weight:700;margin:6px 0 0}
 .rest-book__nav{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:18px;padding-top:14px;border-top:2px dashed rgba(59,15,28,.16)}
-@media (max-width:960px){.rest-book__grid,.rest-book__row2{grid-template-columns:1fr}}
+.rest-book__grid .card{position:sticky;top:148px}
+@media (max-width:960px){
+  .rest-book{padding:48px 0}
+  .rest-book__grid,.rest-book__row2{grid-template-columns:1fr}
+  .rest-book__grid .card{position:static !important;top:auto !important;transform:none !important;max-width:100%;margin:0}
+}
+@media (max-width:640px){
+  .rest-book__card{padding:0 14px 18px;border-radius:22px}
+  .rest-book__ribbon{margin:0 -14px 14px}
+  .rest-steps{gap:6px}
+  .rest-step-pill{font-size:11px;padding:7px 4px;border-radius:10px}
+  .rest-step-head h3{font-size:22px}
+  .rest-book__jbtn{font-size:12.5px;padding:7px 12px}
+  .rest-book__chip{font-size:12px;padding:6px 11px}
+}

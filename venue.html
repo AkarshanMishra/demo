@@ -15,7 +15,7 @@
   <link
     href="https://fonts.googleapis.com/css2?family=Hind:wght@400;500;600;700&family=Rozha+One&family=Teko:wght@500;600&family=Yatra+One&display=swap"
     rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=3">
+  <link rel="stylesheet" href="style.css?v=4">
   <link rel="stylesheet" href="assets/nav-mobile.css">
 </head>
 
@@ -596,7 +596,7 @@
             </form>
 
             <!-- Nimantran Live Party Card -->
-            <aside class="card" aria-label="Live party invitation card preview" style="position:sticky;top:148px">
+            <aside class="card" aria-label="Live party invitation card preview">
               <svg class="card__toran" aria-hidden="true">
                 <rect width="100%" height="100%" fill="url(#toranPat)" />
               </svg>
@@ -2152,7 +2152,6 @@
     addEventListener("popstate", syncFromHash);
 
     renderListing();
-    syncFromHash();
 
     // 3-Step Hinglish Party Booking Form inside Venue Profile
     const VP_JASHN = [
@@ -2244,6 +2243,7 @@
       document.getElementById("vpPrevFoot").textContent = "PB · READY";
       document.getElementById("vpBookSuccess").hidden = false;
     });
+    syncFromHash();
     }) ();
   </script>
   <script src="assets/nav-mobile.js"></script>

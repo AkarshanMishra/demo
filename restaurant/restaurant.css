@@ -1345,13 +1345,55 @@
   margin: 6px 0 0;
 }
 
+.rest-book__grid .card {
+  position: sticky;
+  top: 96px;
+}
+
 @media (max-width: 960px) {
+  .rest-book {
+    padding: 48px 0;
+  }
   .rest-book__grid,
   .rest-book__row2 {
     grid-template-columns: 1fr;
   }
-  .rest-book__preview {
-    position: static;
+  .rest-book__preview,
+  .rest-book__grid .card {
+    position: static !important;
+    top: auto !important;
+    transform: none !important;
+    max-width: 100%;
+    margin: 0;
+  }
+}
+
+@media (max-width: 640px) {
+  .rest-book__card {
+    padding: 0 14px 18px;
+    border-radius: 22px;
+  }
+  .rest-book__ribbon {
+    margin: 0 -14px 14px;
+  }
+  .rest-steps {
+    gap: 6px;
+  }
+  .rest-step-pill {
+    font-size: 11px;
+    padding: 7px 4px;
+    border-radius: 10px;
+  }
+  .rest-step-head h3 {
+    font-size: 22px;
+  }
+  .rest-book__jbtn {
+    font-size: 12.5px;
+    padding: 7px 12px;
+  }
+  .rest-book__chip {
+    font-size: 12px;
+    padding: 6px 11px;
   }
 }
 
