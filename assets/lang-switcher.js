@@ -51,13 +51,19 @@
       const s = localStorage.getItem("pb_lang");
       if (s && LANGS.some(l => l.code === s)) return s;
     } catch (_) {}
-    const m = document.cookie.match(/(?:^|;\s*)googtrans=\/[a-z-]+\/([a-zA-Z-]+)/);
-    if (m && LANGS.some(l => l.code === m[1])) return m[1];
     return "orig";
   }
 
   let currentCode = getSavedLang();
   let gtReady = false;
+  let lastAppliedAt = 0;
+
+  // Ensure cookie strictly matches user's locked choice (never auto-switch)
+  if (currentCode === "orig") {
+    setGoogTransCookie("");
+  } else {
+    setGoogTransCookie(`/en/${currentCode}`);
+  }
 
   // Protect brand names, monograms & numeric/₹ badges so vibe & layout stay crisp in all languages
   document.querySelectorAll(".nav__brandname, .rest-crest__mark, .qr-brand__crest, .rest-dish__price, .rest-pkg__price, .vp-dir__rate, #scaleNum, .nav__call").forEach(el => {
@@ -79,9 +85,12 @@
   gtMount.style.cssText = "position:absolute;left:-9999px;top:-9999px;width:1px;height:1px;overflow:hidden;";
   document.body.appendChild(gtMount);
 
-  function triggerGoogleTranslate(code) {
+  function triggerGoogleTranslate(code, force) {
+    if (code === "orig" || code !== currentCode) return false;
     const sel = document.querySelector("#pb_gt_mount select.goog-te-combo");
     if (!sel) return false;
+    if (!force && sel.value === code) return true;
+    lastAppliedAt = Date.now();
     sel.value = code;
     sel.dispatchEvent(new Event("change", { bubbles: true }));
     return true;
@@ -96,7 +105,10 @@
     }, "pb_gt_mount");
     gtReady = true;
     if (currentCode !== "orig") {
-      setTimeout(() => triggerGoogleTranslate(currentCode), 350);
+      setTimeout(() => {
+        triggerGoogleTranslate(currentCode, true);
+        setTimeout(cleanMtArtifacts, 900);
+      }, 350);
     }
   };
 
@@ -123,12 +135,12 @@
     }
 
     setGoogTransCookie(`/en/${code}`);
-    if (!triggerGoogleTranslate(code)) {
+    if (!triggerGoogleTranslate(code, true)) {
       loadGoogleTranslateScript();
       let tries = 0;
       const t = setInterval(() => {
         tries++;
-        if (triggerGoogleTranslate(code) || tries > 25) clearInterval(t);
+        if (currentCode !== code || triggerGoogleTranslate(code, true) || tries > 25) clearInterval(t);
       }, 250);
     }
   }
@@ -257,14 +269,35 @@
     loadGoogleTranslateScript();
   }
 
-  // Re-trigger translation cleanly when dynamic JS sections (venues, forms, menus) update
+  function cleanMtArtifacts() {
+    if (currentCode === "orig") return;
+    const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null);
+    let node;
+    while ((node = walker.nextNode())) {
+      if (node.nodeValue && node.nodeValue.includes("1999")) {
+        node.nodeValue = node.nodeValue.replace(/\s*[—–-]?\s*1999[।.]?/g, "");
+      }
+    }
+  }
+
+  // Clean MT artifacts without re-triggering translation loops or changing selected language
   let mutTimer = null;
   const obs = new MutationObserver(muts => {
     if (currentCode === "orig" || !gtReady) return;
-    const relevant = muts.some(m => !m.target.closest || (!m.target.closest("#pb_gt_mount") && !m.target.closest(".pb-lang")));
-    if (!relevant) return;
+    cleanMtArtifacts();
+    if (Date.now() - lastAppliedAt < 2000) return;
+    const hasNewContent = muts.some(m =>
+      m.type === "childList" &&
+      m.addedNodes.length > 0 &&
+      (!m.target.closest || (!m.target.closest("#pb_gt_mount") && !m.target.closest(".pb-lang") && !m.target.closest(".skiptranslate"))) &&
+      ![...m.addedNodes].every(n => n.nodeName === "FONT" || n.nodeType === 3)
+    );
+    if (!hasNewContent) return;
     clearTimeout(mutTimer);
-    mutTimer = setTimeout(() => triggerGoogleTranslate(currentCode), 650);
+    mutTimer = setTimeout(() => {
+      triggerGoogleTranslate(currentCode, true);
+      setTimeout(cleanMtArtifacts, 900);
+    }, 700);
   });
   obs.observe(document.body, { childList: true, subtree: true });
 })();
