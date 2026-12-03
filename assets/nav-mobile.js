@@ -106,4 +106,13 @@
     }
     syncScrollNav();
   });
+
+  if (!window.__PB_LANG_INIT__) {
+    const curScript = document.currentScript || document.querySelector('script[src*="nav-mobile.js"]');
+    const base = curScript ? curScript.src.replace(/nav-mobile\.js.*$/, "") : "assets/";
+    const ls = document.createElement("script");
+    ls.src = base + "lang-switcher.js";
+    ls.async = true;
+    document.head.appendChild(ls);
+  }
 })();
